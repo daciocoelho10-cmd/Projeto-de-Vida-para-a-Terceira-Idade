@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto de Vida | Terceira Idade & Viva Mais 50+</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandGreen: {
+                            DEFAULT: '#2E7D32',
+                            light: '#E8F5E9',
+                            dark: '#1B5E20'
+                        },
+                        brandBlue: {
+                            DEFAULT: '#1565C0',
+                            light: '#E3F2FD',
+                            dark: '#0D47A1'
+                        },
+                        brandYellow: {
+                            DEFAULT: '#F59E0B',
+                            light: '#FEF3C7',
+                            dark: '#D97706'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth transitions for accessibility & interactions */
+        * {
+            transition: background-color 0.2s, color 0.2s, font-size 0.15s ease-out;
+        }
+        
+        /* High Contrast Mode Utility Class */
+        .high-contrast {
+            background-color: #000000 !important;
+            color: #FFFF00 !important;
+        }
+        .high-contrast .bg-white, 
+        .high-contrast .bg-gray-50, 
+        .high-contrast .bg-brandGreen-light,
+        .high-contrast .bg-brandBlue-light,
+        .high-contrast .bg-brandYellow-light {
+            background-color: #121212 !important;
+            color: #FFFFFF !important;
+            border-color: #FFFF00 !important;
+        }
+        .high-contrast button, 
+        .high-contrast a {
+            border: 2px solid #FFFF00 !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans leading-relaxed min-h-screen flex flex-col" id="body-root">
+
+    <!-- BARRA DE ACESSIBILIDADE FIXA (TOPO) -->
+    <div class="bg-gray-800 text-white px-4 py-2 text-sm sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-2 font-medium">
+                <i class="fa-solid fa-universal-access text-brandYellow text-lg"></i>
+                <span>Ferramentas de Acessibilidade:</span>
+            </div>
+            <div class="flex items-center gap-4 flex-wrap">
+                <!-- Controle de Fonte -->
+                <div class="flex items-center bg-gray-700 rounded-lg p-1 gap-1">
+                    <span class="text-xs mr-1 pl-1">Tamanho da Letra:</span>
+                    <button onclick="changeFontSize(-1)" class="px-2 py-1 bg-gray-600 hover:bg-gray-500 rounded text-sm font-bold active:scale-95" title="Diminuir texto">A-</button>
+                    <button onclick="resetFontSize()" class="px-2 py-1 bg-gray-600 hover:bg-gray-500 rounded text-xs active:scale-95" title="Tamanho normal">A</button>
+                    <button onclick="changeFontSize(1)" class="px-2 py-1 bg-gray-600 hover:bg-gray-500 rounded text-base font-bold active:scale-95" title="Aumentar texto">A+</button>
+                </div>
+                <!-- Alto Contraste -->
+                <button onclick="toggleHighContrast()" class="flex items-center gap-2 px-3 py-1 bg-brandBlue hover:bg-brandBlue-dark rounded font-medium text-sm transition">
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+                    <span>Alto Contraste</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO DA PÁGINA (HERO HEADER) -->
+    <header class="bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
+            <!-- LOGO CONCEPT -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-14 h-14 bg-gradient-to-tr from-brandGreen to-brandBlue rounded-full flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-heart-pulse text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-brandGreen-dark leading-tight">
+                        Projeto de Vida <span class="text-brandBlue">50+</span>
+                    </h1>
+                    <p class="text-sm md:text-base text-gray-600 font-medium">Saúde, Autonomia e Qualidade de Vida</p>
+                </div>
+            </a>
+
+            <!-- BUSCA RÁPIDA -->
+            <div class="w-full md:w-80">
+                <div class="relative">
+                    <input type="text" id="searchInput" placeholder="O que você procura hoje? (ex: caminhada, exames)" 
+                           class="w-full pl-10 pr-4 py-3 rounded-full border-2 border-gray-300 focus:border-brandGreen focus:outline-none text-base">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-4 text-gray-400 text-lg"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVEGAÇÃO PRINCIPAL -->
+        <nav class="bg-brandGreen text-white border-t border-brandGreen-dark">
+            <div class="max-w-7xl mx-auto px-4">
+                <ul class="flex flex-wrap justify-center md:justify-start gap-1 md:gap-2 py-2 text-base md:text-lg font-semibold">
+                    <li><button onclick="scrollToSection('inicio')" class="px-4 py-2 rounded-lg hover:bg-brandGreen-dark transition flex items-center gap-2"><i class="fa-solid fa-house"></i> Início</button></li>
+                    <li><button onclick="scrollToSection('categorias')" class="px-4 py-2 rounded-lg hover:bg-brandGreen-dark transition flex items-center gap-2"><i class="fa-solid fa-list"></i> Áreas de Saúde</button></li>
+                    <li><button onclick="scrollToSection('historias')" class="px-4 py-2 rounded-lg hover:bg-brandGreen-dark transition flex items-center gap-2"><i class="fa-solid fa-star"></i> Histórias</button></li>
+                    <li><button onclick="scrollToSection('faq')" class="px-4 py-2 rounded-lg hover:bg-brandGreen-dark transition flex items-center gap-2"><i class="fa-solid fa-circle-question"></i> Dúvidas Frequentes</button></li>
+                    <li><button onclick="scrollToSection('contato')" class="px-4 py-2 rounded-lg hover:bg-brandGreen-dark transition flex items-center gap-2"><i class="fa-solid fa-envelope"></i> Contato</button></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- BANNER BOAS-VINDAS / DESTAQUE -->
+    <section id="inicio" class="bg-gradient-to-r from-brandBlue-light via-white to-brandGreen-light py-10 md:py-16 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
+            <div class="space-y-6 text-center md:text-left">
+                <span class="inline-block bg-brandYellow-light text-brandYellow-dark px-4 py-1.5 rounded-full font-bold text-base border border-brandYellow">
+                    <i class="fa-solid fa-sun mr-1"></i> Bem-vindo ao seu Portal de Bem-Estar
+                </span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900 leading-tight">
+                    Vivendo com mais saúde, autonomia e alegria após os 50 anos.
+                </h2>
+                <p class="text-lg md:text-xl text-gray-700">
+                    Um portal completo com orientações práticas, dicas confiáveis e conteúdos educativos feitos especialmente para você planejar o seu envelhecimento ativo.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-2">
+                    <button onclick="scrollToSection('categorias')" class="px-8 py-4 bg-brandGreen hover:bg-brandGreen-dark text-white rounded-xl text-lg font-bold shadow-lg transform active:scale-95 flex items-center justify-center gap-3">
+                        <span>Explorar Conteúdos</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button onclick="readAloudText('Vivendo com mais saúde, autonomia e alegria após os 50 anos. Um portal completo com orientações práticas para você.')" class="px-6 py-4 bg-white hover:bg-gray-100 text-brandBlue border-2 border-brandBlue rounded-xl text-lg font-bold shadow flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-volume-high text-xl"></i>
+                        <span>Ouvir Texto</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative flex justify-center">
+                <!-- Ilustração Simbolizando Terceira Idade Ativa -->
+                <div class="w-full max-w-md bg-white p-6 rounded-2xl shadow-xl border-4 border-brandGreen-light text-center">
+                    <div class="w-full h-64 bg-gray-200 rounded-xl mb-4 overflow-hidden flex items-center justify-center bg-cover bg-center relative" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80');">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <span class="relative z-10 text-white font-bold bg-brandGreen/90 px-4 py-2 rounded-lg text-lg">
+                            [Imagem: Pessoas ativas com mais de 50 anos praticando atividades saudáveis]
+                        </span>
+                    </div>
+                    <p class="text-brandBlue font-bold text-lg">"O envelhecimento ativo começa com pequenas decisões diárias."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO PRINCIPAL DE CONTEÚDO: CATEGORIAS (TEMAS) -->
+    <main id="categorias" class="max-w-7xl mx-auto px-4 py-12 flex-grow">
+        <div class="text-center mb-10">
+            <h3 class="text-2xl md:text-4xl font-bold text-gray-900">Categorias de Orientação</h3>
+            <p class="text-lg text-gray-600 mt-2">Escolha o assunto que deseja aprender ou praticar hoje:</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- 1. Alimentação Saudável -->
+            <article class="bg-white rounded-2xl p-6 shadow-md border-2 border-gray-100 hover:border-brandGreen transition hover:shadow-lg flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 bg-brandGreen-light text-brandGreen rounded-2xl flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-apple-whole"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">1. Alimentação Saudável</h4>
+                    <p class="text-gray-600 mb-4">Descubra como organizar sua rotina alimentar, a importância da hidratação e receitas nutritivas para os 50+.</p>
+                </div>
+                <button onclick="openCategoryModal('Alimentação Saudável')" class="w-full py-3 bg-brandGreen-light text-brandGreen-dark font-bold rounded-xl hover:bg-brandGreen hover:text-white transition">
+                    Ver Conteúdos <i class="fa-solid fa-chevron-right ml-1"></i>
+                </button>
+            </article>
+
+            <!-- 2. Exercícios Físicos -->
+            <article class="bg-white rounded-2xl p-6 shadow-md border-2 border-gray-100 hover:border-brandBlue transition hover:shadow-lg flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 bg-brandBlue-light text-brandBlue rounded-2xl flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-person-walking"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">2. Exercícios Físicos</h4>
+                    <p class="text-gray-600 mb-4">Guia de caminhadas, alongamentos e exercícios para melhorar a mobilidade e o fortalecimento muscular com segurança.</p>
+                </div>
+                <button onclick="openCategoryModal('Exercícios Físicos')" class="w-full py-3 bg-brandBlue-light text-brandBlue-dark font-bold rounded-xl hover:bg-brandBlue hover:text-white transition">
+                    Ver Conteúdos <i class="fa-solid fa-chevron-right ml-1"></i>
+                </button>
+            </article>
+
+            <!-- 3. Saúde Mental -->
+            <article class="bg-white rounded-2xl p-6 shadow-md border-2 border-gray-100 hover:border-brandYellow transition hover:shadow-lg flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 bg-brandYellow-light text-brandYellow-dark rounded-2xl flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">3. Saúde Mental</h4>
+                    <p class="text-gray-600 mb-4">Dicas para o autoconhecimento, combate à solidão, fortalecimento emocional e construção de novos projetos de vida.</p>
+                </div>
+                <button onclick="openCategoryModal('Saúde Mental')" class="w-full py-3 bg-brandYellow-light text-brandYellow-dark font-bold rounded-xl hover:bg-brandYellow hover:text-white transition">
+                    Ver Conteúdos <i class="fa-solid fa-chevron-right ml-1"></i>
+                </button>
+            </article>
+
+            <!-- 4. Prevenção de Doenças -->
+            <article class="bg-white rounded-2xl p-6 shadow-md border-2 border-gray-100 hover:border-brandGreen transition hover:shadow-lg flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">4. Prevenção de Doenças</h4>
+                    <p class="text-gray-600 mb-4">Orientações sobre a importância dos exames preventivos rotineiros e cuidados com a saúde geral.</p>
+                </div>
+                <button onclick="openCategoryModal('Prevenção de Doenças')" class="w-full py-3 bg-red-50 text-red-700 font-bold rounded-xl hover:bg-red-600 hover:text-white transition">
+                    Ver Conteúdos <i class="fa-solid fa-chevron-right ml-1"></i>
+                </button>
+            </article>
+
+            <!-- 5. Qualidade de Vida -->
+            <article class="bg-white rounded-2xl p-6 shadow-md border-2 border-gray-100 hover:border-brandBlue transition hover:shadow-lg flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">5. Qualidade de Vida</h4>
+                    <p class="text-gray-600 mb-4">Conteúdos sobre rotina equilibrada, hábitos de sono reparador, momentos de lazer e manutenção da autonomia.</p>
+                </div>
+                <button onclick="openCategoryModal('Qualidade de Vida')" class="w-full py-3 bg-purple-50 text-purple-700 font-bold rounded-xl hover:bg-purple-600 hover:text-white transition">
+                    Ver Conteúdos <i class="fa-solid fa-chevron-right ml-1"></i>
+                </button>
+            </article>
+
+            <!-- 6. Vida Social e Bem-Estar -->
+            <article class="bg-white rounded-2xl p-6 shadow-md border-2 border-gray-100 hover:border-brandYellow transition hover:shadow-lg flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">6. Vida Social & Convivência</h4>
+                    <p class="text-gray-600 mb-4">Estimule os laços familiares, amizades, participação comunitária e novas experiências culturais.</p>
+                </div>
+                <button onclick="openCategoryModal('Vida Social e Bem-Estar')" class="w-full py-3 bg-teal-50 text-teal-700 font-bold rounded-xl hover:bg-teal-600 hover:text-white transition">
+                    Ver Conteúdos <i class="fa-solid fa-chevron-right ml-1"></i>
+                </button>
+            </article>
+
+            <!-- 7. Empreendedorismo & Finanças -->
+            <article class="bg-white rounded-2xl p-6 shadow-md border-2 border-gray-100 hover:border-brandGreen transition hover:shadow-lg flex flex-col justify-between md:col-span-2 lg:col-span-1">
+                <div>
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">7. Empreendedorismo & Finanças</h4>
+                    <p class="text-gray-600 mb-4">Oportunidades profissionais, dicas para pequenos negócios pessoais e organização financeira sustentável.</p>
+                </div>
+                <button onclick="openCategoryModal('Empreendedorismo e Investimentos Financeiros')" class="w-full py-3 bg-emerald-50 text-emerald-700 font-bold rounded-xl hover:bg-emerald-600 hover:text-white transition">
+                    Ver Conteúdos <i class="fa-solid fa-chevron-right ml-1"></i>
+                </button>
+            </article>
+
+        </div>
+    </main>
+
+    <!-- SEÇÃO: HISTÓRIAS INSPIRADORAS -->
+    <section id="historias" class="bg-brandBlue-light py-12 border-t border-b border-brandBlue/10">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+                <div>
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-900">8. Histórias Inspiradoras</h3>
+                    <p class="text-lg text-gray-700">Depoimentos e exemplos reais de pessoas ativas após os 50 anos.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Card História 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-16 h-16 rounded-full bg-brandBlue text-white font-bold text-2xl flex items-center justify-center">
+                                MS
+                            </div>
+                            <div>
+                                <h5 class="text-xl font-bold text-gray-900">Maria Silva, 62 anos</h5>
+                                <p class="text-sm text-brandBlue font-semibold">Começou a correr aos 58 anos</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-lg italic mb-4">
+                            "Achei que depois de aposentada não teria novos desafios. Descobri na corrida de rua um novo grupo de amigos e uma disposição que não tinha aos 40!"
+                        </p>
+                    </div>
+                    <button onclick="alert('Depoimento completo: Maria hoje participa de provas de 5km e inspira a família inteira a se movimentar!')" class="text-brandBlue font-bold text-left hover:underline">
+                        Ler depoimento completo <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Card História 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-16 h-16 rounded-full bg-brandGreen text-white font-bold text-2xl flex items-center justify-center">
+                                JS
+                            </div>
+                            <div>
+                                <h5 class="text-xl font-bold text-gray-900">João Santos, 68 anos</h5>
+                                <p class="text-sm text-brandGreen font-semibold">Abriu um pequeno negócio de marcenaria</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-lg italic mb-4">
+                            "Transformei um hobby antigo em uma renda extra. Trabalhar com as mãos me mantém focado, ativo e muito orgulhoso da minha trajetória."
+                        </p>
+                    </div>
+                    <button onclick="alert('Depoimento completo: João aprendeu a divulgar seus produtos na internet com a ajuda dos netos.')" class="text-brandGreen font-bold text-left hover:underline">
+                        Ler depoimento completo <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: CADASTRO / BOLETIM INFORMATIVO (AÇÃO SECUNDÁRIA) -->
+    <section class="bg-brandGreen text-white py-12">
+        <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
+            <i class="fa-regular fa-paper-plane text-4xl text-brandYellow"></i>
+            <h3 class="text-2xl md:text-4xl font-bold">Receba dicas práticas no seu e-mail ou WhatsApp</h3>
+            <p class="text-lg opacity-90">Cadastre-se gratuitamente para receber nossos artigos, conteúdos motivacionais e novidades sobre saúde e bem-estar.</p>
+            
+            <form onsubmit="handleSubscribe(event)" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+                <input type="text" id="subscriberName" placeholder="Seu Nome" required 
+                       class="px-4 py-3.5 rounded-xl text-gray-800 text-base flex-1 focus:outline-none focus:ring-2 focus:ring-brandYellow">
+                <input type="email" id="subscriberEmail" placeholder="Seu E-mail ou WhatsApp" required 
+                       class="px-4 py-3.5 rounded-xl text-gray-800 text-base flex-1 focus:outline-none focus:ring-2 focus:ring-brandYellow">
+                <button type="submit" class="px-6 py-3.5 bg-brandYellow hover:bg-brandYellow-dark text-gray-900 font-bold rounded-xl transition shadow-md active:scale-95">
+                    Quero Receber
+                </button>
+            </form>
+            <p id="subscribeSuccess" class="hidden text-brandYellow font-bold text-lg">
+                <i class="fa-solid fa-circle-check"></i> Cadastro realizado com sucesso! Em breve entraremos em contato.
+            </p>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: PERGUNTAS FREQUENTES (FAQ) -->
+    <section id="faq" class="max-w-5xl mx-auto px-4 py-12">
+        <div class="text-center mb-8">
+            <h3 class="text-2xl md:text-3xl font-bold text-gray-900">9. Perguntas Frequentes</h3>
+            <p class="text-gray-600 text-lg">Respostas rápidas para as principais dúvidas dos nossos leitores</p>
+        </div>
+
+        <div class="space-y-4">
+            <!-- FAQ Item 1 -->
+            <details class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 group">
+                <summary class="font-bold text-lg text-gray-900 cursor-pointer flex justify-between items-center">
+                    <span>Como iniciar uma vida mais saudável após os 50 anos?</span>
+                    <i class="fa-solid fa-chevron-down text-brandGreen group-open:rotate-180 transition"></i>
+                </summary>
+                <p class="mt-3 text-gray-700 text-base leading-relaxed pl-2 border-l-4 border-brandGreen">
+                    Comece com pequenas mudanças sustentáveis: aumente a ingestão diária de água, faça caminhadas leves de 15 a 20 minutos e consulte um profissional de saúde para um check-up inicial.
+                </p>
+            </details>
+
+            <!-- FAQ Item 2 -->
+            <details class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 group">
+                <summary class="font-bold text-lg text-gray-900 cursor-pointer flex justify-between items-center">
+                    <span>Quais hábitos ajudam no envelhecimento ativo?</span>
+                    <i class="fa-solid fa-chevron-down text-brandGreen group-open:rotate-180 transition"></i>
+                </summary>
+                <p class="mt-3 text-gray-700 text-base leading-relaxed pl-2 border-l-4 border-brandBlue">
+                    Manter o cérebro estimulado (leitura, cursos, jogos de raciocínio), praticar exercícios físicos regularmente, manter uma boa rede de contatos sociais e dormir bem são os pilares fundamentais.
+                </p>
+            </details>
+
+            <!-- FAQ Item 3 -->
+            <details class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 group">
+                <summary class="font-bold text-lg text-gray-900 cursor-pointer flex justify-between items-center">
+                    <span>Como ter acesso a novos conteúdos do portal?</span>
+                    <i class="fa-solid fa-chevron-down text-brandGreen group-open:rotate-180 transition"></i>
+                </summary>
+                <p class="mt-3 text-gray-700 text-base leading-relaxed pl-2 border-l-4 border-brandYellow">
+                    Você pode navegar diretamente pelas categorias em nosso site ou cadastrar seu e-mail acima para receber resumos semanais de orientações.
+                </p>
+            </details>
+        </div>
+    </section>
+
+    <!-- RODAPÉ & CONTATO -->
+    <footer id="contato" class="bg-gray-900 text-white pt-12 pb-6 border-t-4 border-brandGreen">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <!-- Sobre -->
+            <div>
+                <div class="flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-heart-pulse text-brandGreen text-2xl"></i>
+                    <span class="text-xl font-bold">Projeto de Vida 50+</span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Um portal com orientações práticas e confiáveis para ajudar pessoas com mais de 50 anos a viverem com mais saúde, autonomia e qualidade de vida.
+                </p>
+            </div>
+
+            <!-- Canais de Contato -->
+            <div>
+                <h4 class="text-lg font-bold text-brandYellow mb-4">Canais Oficiais de Contato</h4>
+                <ul class="space-y-3 text-gray-300">
+                    <li class="flex items-center gap-3">
+                        <i class="fa-brands fa-whatsapp text-green-400 text-xl"></i>
+                        <span>WhatsApp: (11) 99999-8888</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-regular fa-envelope text-blue-400 text-xl"></i>
+                        <span>E-mail: contato@projetodevida50.com.br</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-brands fa-instagram text-pink-400 text-xl"></i>
+                        <span>Instagram: @projetodevida50plus</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Links Úteis -->
+            <div>
+                <h4 class="text-lg font-bold text-brandYellow mb-4">Navegação Rápida</h4>
+                <ul class="space-y-2 text-gray-300 text-sm">
+                    <li><a href="#inicio" class="hover:underline">Página Inicial</a></li>
+                    <li><a href="#categorias" class="hover:underline">Saúde & Bem-Estar</a></li>
+                    <li><a href="#historias" class="hover:underline">Depoimentos</a></li>
+                    <li><a href="#faq" class="hover:underline">Dúvidas Frequentes</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 border-t border-gray-800 pt-6 text-center text-gray-500 text-sm">
+            <p>© 2026 Projeto de Vida para a Terceira Idade. Todos os direitos reservados.</p>
+            <p class="mt-1 text-xs">Conteúdo estritamente educativo e informativo. Sempre consulte seu médico antes de iniciar novos hábitos físicos ou alimentares.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL DE DETALHES DA CATEGORIA (POPUP EDUCATIVO) -->
+    <div id="categoryModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeCategoryModal()" class="absolute top-4 right-4 w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center text-gray-700 text-xl font-bold">
+                ✕
+            </button>
+            
+            <div class="flex items-center gap-3 mb-4">
+                <i class="fa-solid fa-book-open text-2xl text-brandGreen"></i>
+                <h3 id="modalTitle" class="text-2xl font-bold text-gray-900">Título da Categoria</h3>
+            </div>
+
+            <div id="modalContent" class="space-y-4 text-gray-700 text-lg">
+                <!-- Conteúdo dinâmico via Javascript -->
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-gray-200 flex justify-end">
+                <button onclick="closeCategoryModal()" class="px-6 py-2.5 bg-brandGreen text-white font-bold rounded-xl hover:bg-brandGreen-dark transition">
+                    Entendi / Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT DE INTERATIVIDADE E ACESSIBILIDADE -->
+    <script>
+        // 1. Controle de Tamanho de Fonte para Acessibilidade
+        let currentFontSize = 100; // Porcentagem do tamanho padrão
+
+        function changeFontSize(direction) {
+            currentFontSize += direction * 10;
+            if (currentFontSize < 80) currentFontSize = 80;
+            if (currentFontSize > 140) currentFontSize = 140;
+            document.body.style.fontSize = currentFontSize + '%';
+        }
+
+        function resetFontSize() {
+            currentFontSize = 100;
+            document.body.style.fontSize = '100%';
+        }
+
+        // 2. Alternar Alto Contraste
+        function toggleHighContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+
+        // 3. Scroll Suave até Seções
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 4. Sintetizador de Voz (Leitor de Áudio Nativo do Navegador)
+        function readAloudText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Cancela falas anteriores
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'pt-BR';
+                utterance.rate = 0.9; // Velocidade ligeiramente reduzida para clareza
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('O recurso de áudio não é suportado no seu navegador.');
+            }
+        }
+
+        // 5. Inscrição na Newsletter / Ação Secundária
+        function handleSubscribe(e) {
+            e.preventDefault();
+            const name = document.getElementById('subscriberName').value;
+            if (name) {
+                document.getElementById('subscribeSuccess').classList.remove('hidden');
+                document.getElementById('subscriberName').value = '';
+                document.getElementById('subscriberEmail').value = '';
+            }
+        }
+
+        // 6. Dados dos Modais de Conteúdo Educativo por Categoria
+        const categoryData = {
+            'Alimentação Saudável': `
+                <p><strong>Objetivo:</strong> Promover a nutrição adequada após os 50 anos com autonomia e prazer.</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Hidratação Constante:</strong> Com o passar dos anos, a sensação de sede diminui. Beba água mesmo sem sede explícita.</li>
+                    <li><strong>Aumento de Fibras:</strong> Frutas, verduras e cereais ajudam no bom funcionamento intestinal.</li>
+                    <li><strong>Proteínas na Medida Certa:</strong> Essenciais para a preservação da massa muscular.</li>
+                </ul>
+            `,
+            'Exercícios Físicos': `
+                <p><strong>Objetivo:</strong> Incentivar a prática segura de movimentos no seu próprio ritmo.</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Caminhadas diárias:</strong> 20 minutos já trazem benefícios para o sistema cardiovascular.</li>
+                    <li><strong>Alongamento matinal:</strong> Melhora a flexibilidade e reduz dores articulares.</li>
+                    <li><strong>Fortalecimento leve:</strong> Importante para manter o equilíbrio e prevenir quedas.</li>
+                </ul>
+            `,
+            'Saúde Mental': `
+                <p><strong>Objetivo:</strong> Cuidar das emoções, memória e bem-estar psicológico.</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Leitura e Aprenziado:</strong> Aprender algo novo mantém as conexões neurais ativas.</li>
+                    <li><strong>Vínculos afetivos:</strong> Conversar com amigos e familiares reduz sentimentos de solidão.</li>
+                    <li><strong>Espaço para si:</strong> Pratique hobbies que tragam satisfação e tranquilidade.</li>
+                </ul>
+            `,
+            'Prevenção de Doenças': `
+                <p><strong>Objetivo:</strong> Orientar sobre o acompanhamento preventivo da saúde.</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Exames de rotina:</strong> Mantenha em dia o acompanhamento de pressão arterial e glicemia.</li>
+                    <li><strong>Vacinação em dia:</strong> Fique atento às campanhas anuais para a terceira idade.</li>
+                </ul>
+            `,
+            'Qualidade de Vida': `
+                <p><strong>Objetivo:</strong> Dicas para organizar o dia a dia e aproveitar o tempo com plenitude.</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Sono Reparador:</strong> Estabeleça horários regulares para dormir e acordar.</li>
+                    <li><strong>LazerAtivo:</strong> Viagens, passeios ao ar livre e eventos comunitários.</li>
+                </ul>
+            `,
+            'Vida Social e Bem-Estar': `
+                <p><strong>Objetivo:</strong> Estimular vínculos e convivência em grupo.</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Grupos da 3ª Idade:</strong> Participe de oficinas de dança, artesanato ou teatro.</li>
+                    <li><strong>Voluntariado:</strong> Compartilhe sua experiência de vida com quem precisa.</li>
+                </ul>
+            `,
+            'Empreendedorismo e Investimentos Financeiros': `
+                <p><strong>Objetivo:</strong> Autonomia e planejamento financeiro constante.</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Pequenos Negócios:</strong> Como transformar habilidades de uma vida em fonte de renda.</li>
+                    <li><strong>Planejamento:</strong> Dicas simples de orçamento para aproveitar a aposentadoria com segurança.</li>
+                </ul>
+            `
+        };
+
+        function openCategoryModal(title) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalContent').innerHTML = categoryData[title] || '<p>Conteúdo em atualização.</p>';
+            document.getElementById('categoryModal').classList.remove('hidden');
+        }
+
+        function closeCategoryModal() {
+            document.getElementById('categoryModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

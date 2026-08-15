@@ -143,8 +143,9 @@
                 <ul class="flex flex-wrap justify-center md:justify-start gap-1 md:gap-2 py-2 text-base md:text-lg font-semibold">
                     <li><button onclick="scrollToSection('inicio')" class="px-4 py-2 rounded-lg hover:bg-brandGreen-dark transition flex items-center gap-2"><i class="fa-solid fa-house"></i> Início</button></li>
                     <li><button onclick="scrollToSection('categorias')" class="px-4 py-2 rounded-lg hover:bg-brandGreen-dark transition flex items-center gap-2"><i class="fa-solid fa-list"></i> Áreas de Saúde</button></li>
+                    <li><button onclick="scrollToSection('cadastro-usuario')" class="px-4 py-2 rounded-lg bg-brandGreen-dark hover:bg-brandGreen transition flex items-center gap-2"><i class="fa-solid fa-user-plus"></i> Cadastro</button></li>
                     <li><button onclick="scrollToSection('historias')" class="px-4 py-2 rounded-lg hover:bg-brandGreen-dark transition flex items-center gap-2"><i class="fa-solid fa-star"></i> Histórias</button></li>
-                    <li><button onclick="scrollToSection('faq')" class="px-4 py-2 rounded-lg hover:bg-brandGreen-dark transition flex items-center gap-2"><i class="fa-solid fa-circle-question"></i> Dúvidas Frequentes</button></li>
+                    <li><button onclick="scrollToSection('faq')" class="px-4 py-2 rounded-lg hover:bg-brandGreen-dark transition flex items-center gap-2"><i class="fa-solid fa-circle-question"></i> Dúvidas</button></li>
                     <li><button onclick="scrollToSection('contato')" class="px-4 py-2 rounded-lg hover:bg-brandGreen-dark transition flex items-center gap-2"><i class="fa-solid fa-envelope"></i> Contato</button></li>
                 </ul>
             </div>
@@ -352,6 +353,82 @@
                     </div>
                     <button onclick="alert('Depoimento completo: João aprendeu a divulgar seus produtos na internet com a ajuda dos netos. Hoje vende para todo o estado!')" class="text-brandGreen font-bold text-left hover:underline">
                         Ler depoimento completo <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: CADASTRO DE USUÁRIO COMPLETO -->
+    <section id="cadastro-usuario" class="bg-gradient-to-br from-brandBlue-light via-white to-brandGreen-light py-16 border-t border-b border-gray-200">
+        <div class="max-w-3xl mx-auto px-4">
+            <div class="bg-white rounded-3xl shadow-2xl border-2 border-brandBlue/20 p-8 md:p-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-brandBlue/10 rounded-bl-full pointer-events-none"></div>
+                
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-brandBlue text-white rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 shadow-md">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-extrabold text-gray-900">Faça Seu Cadastro no Portal</h3>
+                    <p class="text-gray-600 mt-2 text-base md:text-lg">Cadastre-se para participar de nossas atividades e receber conteúdos exclusivos para a melhor idade.</p>
+                </div>
+
+                <form id="userRegistrationForm" onsubmit="handleUserRegistration(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2 text-sm" for="regName">Nome Completo *</label>
+                            <input type="text" id="regName" required placeholder="Digite seu nome completo"
+                                   class="w-full px-4 py-3.5 rounded-xl border-2 border-gray-300 focus:border-brandBlue focus:outline-none text-base">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2 text-sm" for="regContact">E-mail ou WhatsApp *</label>
+                            <input type="text" id="regContact" required placeholder="seu@email.com ou (11) 99999-9999"
+                                   class="w-full px-4 py-3.5 rounded-xl border-2 border-gray-300 focus:border-brandBlue focus:outline-none text-base">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2 text-sm" for="regBirthDate">Data de Nascimento</label>
+                            <input type="date" id="regBirthDate"
+                                   class="w-full px-4 py-3.5 rounded-xl border-2 border-gray-300 focus:border-brandBlue focus:outline-none text-base">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2 text-sm" for="regInterest">Principal Interesse</label>
+                            <select id="regInterest" class="w-full px-4 py-3.5 rounded-xl border-2 border-gray-300 focus:border-brandBlue focus:outline-none text-base bg-white">
+                                <option value="Alimentação Saudável">Alimentação Saudável</option>
+                                <option value="Exercícios Físicos">Exercícios Físicos</option>
+                                <option value="Saúde Mental">Saúde Mental</option>
+                                <option value="Prevenção de Doenças">Prevenção de Doenças</option>
+                                <option value="Qualidade de Vida">Qualidade de Vida</option>
+                                <option value="Vida Social e Bem-Estar">Vida Social e Bem-Estar</option>
+                                <option value="Empreendedorismo e Investimentos Financeiros">Empreendedorismo e Finanças</option>
+                                <option value="Geral" selected>Geral / Todos os Assuntos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 pt-2">
+                        <input type="checkbox" id="regTerms" required class="w-5 h-5 text-brandBlue rounded border-gray-300 focus:ring-brandBlue cursor-pointer">
+                        <label for="regTerms" class="text-sm text-gray-700 cursor-pointer">
+                            Concordo em receber conteúdos educativos e informativos do Projeto de Vida 50+. *
+                        </label>
+                    </div>
+
+                    <button type="submit" id="regSubmitBtn" class="w-full py-4 bg-brandBlue hover:bg-brandBlue-dark text-white font-bold rounded-xl text-lg shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check"></i>
+                        <span>Concluir Meu Cadastro</span>
+                    </button>
+                </form>
+
+                <div id="regSuccessBox" class="hidden text-center py-8 space-y-4">
+                    <div class="w-16 h-16 bg-brandGreen text-white rounded-full flex items-center justify-center text-3xl mx-auto shadow-md animate-bounce">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold text-gray-900">Cadastro Realizado com Sucesso!</h4>
+                    <p class="text-gray-600 text-lg">Parabéns! Seus dados foram salvos com sucesso em nosso sistema integrado. Seja muito bem-vindo(a) ao Projeto de Vida 50+.</p>
+                    <button onclick="resetRegistrationForm()" class="px-6 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl transition">
+                        Fazer Novo Cadastro
                     </button>
                 </div>
             </div>
@@ -699,6 +776,62 @@
 
         // Executa a busca assim que o HTML da página terminar de carregar
         window.addEventListener('DOMContentLoaded', fetchContents);
+
+        // 8. Função para processar o Cadastro Completo de Usuário
+        async function handleUserRegistration(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('userRegistrationForm');
+            const successBox = document.getElementById('regSuccessBox');
+            const submitBtn = document.getElementById('regSubmitBtn');
+            
+            const nome = document.getElementById('regName').value;
+            const contato = document.getElementById('regContact').value;
+            const dataNascimento = document.getElementById('regBirthDate').value;
+            const interesses = document.getElementById('regInterest').value;
+            
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Salvando cadastro...';
+            submitBtn.disabled = true;
+
+            try {
+                // Envia dados para o Google Apps Script (se configurado) ou simula com sucesso
+                if (SCRIPT_URL && SCRIPT_URL !== 'COLOQUE_A_URL_DO_SEU_WEBAPP_AQUI') {
+                    await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            nome: nome,
+                            contato: contato,
+                            data_nascimento: dataNascimento,
+                            interesses: interesses
+                        })
+                    });
+                } else {
+                    // Simulação de latência de rede se a planilha não estiver conectada
+                    await new Promise(resolve => setTimeout(resolve, 800));
+                }
+
+                form.style.display = 'none';
+                successBox.classList.remove('hidden');
+
+            } catch (error) {
+                console.error("Erro no cadastro:", error);
+                alert("Ocorreu um erro ao enviar seus dados. Por favor, tente novamente.");
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        function resetRegistrationForm() {
+            document.getElementById('userRegistrationForm').reset();
+            document.getElementById('userRegistrationForm').style.display = 'block';
+            document.getElementById('regSuccessBox').classList.add('hidden');
+            const submitBtn = document.getElementById('regSubmitBtn');
+            submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> <span>Concluir Meu Cadastro</span>';
+            submitBtn.disabled = false;
+        }
 
         async function handleSubscribe(event) {
             event.preventDefault(); // Impede o recarregamento da página

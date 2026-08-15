@@ -1,55 +1,129 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projeto de Vida | Terceira Idade & Viva Mais 50+</title>
-    <!-- Tailwind CSS CDN -->
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Projeto de Vida 50+ - Saúde, autonomia e qualidade de vida para pessoas com mais de 50 anos.">
+
+    <meta name="theme-color"
+          content="#2E7D32">
+
+    <title>Projeto de Vida 50+ | Saúde, Autonomia e Qualidade de Vida</title>
+
+    <!-- =====================================================
+         TAILWIND
+         ===================================================== -->
+
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Custom Theme Configuration -->
+
+
+    <!-- =====================================================
+         FONT AWESOME
+         ===================================================== -->
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <!-- =====================================================
+         CONFIGURAÇÃO VISUAL
+         ===================================================== -->
+
     <script>
+
         tailwind.config = {
+
             theme: {
+
                 extend: {
+
                     colors: {
+
                         brandGreen: {
                             DEFAULT: '#2E7D32',
                             light: '#E8F5E9',
                             dark: '#1B5E20'
                         },
+
                         brandBlue: {
                             DEFAULT: '#1565C0',
                             light: '#E3F2FD',
                             dark: '#0D47A1'
                         },
+
                         brandYellow: {
                             DEFAULT: '#F59E0B',
                             light: '#FEF3C7',
                             dark: '#D97706'
                         }
+
                     },
+
                     fontFamily: {
-                        sans: ['Segoe UI', 'Roboto', 'sans-serif']
+
+                        sans: [
+                            'Segoe UI',
+                            'Roboto',
+                            'Arial',
+                            'sans-serif'
+                        ]
+
                     }
+
                 }
+
             }
-        }
+
+        };
+
     </script>
+
+
+    <!-- =====================================================
+         ESTILOS
+         ===================================================== -->
+
     <style>
-        /* Smooth transitions for accessibility & interactions */
+
         * {
-            transition: background-color 0.2s, color 0.2s, font-size 0.15s ease-out;
+            transition:
+                background-color 0.2s,
+                color 0.2s,
+                font-size 0.15s ease-out,
+                border-color 0.2s;
         }
-        
-        /* High Contrast Mode Utility Class */
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            overflow-x: hidden;
+        }
+
+
+        /* =================================================
+           ALTO CONTRASTE
+           ================================================= */
+
         .high-contrast {
+
             background-color: #000000 !important;
+
             color: #FFFF00 !important;
+
         }
-        .high-contrast .bg-white, 
-        .high-contrast .bg-gray-50, 
+
+
+        .high-contrast .bg-white,
+        .high-contrast .bg-gray-50,
         .high-contrast .bg-brandGreen-light,
         .high-contrast .bg-brandBlue-light,
         .high-contrast .bg-brandYellow-light,
@@ -57,842 +131,4090 @@
         .high-contrast .bg-purple-50,
         .high-contrast .bg-teal-50,
         .high-contrast .bg-emerald-50 {
+
             background-color: #121212 !important;
+
             color: #FFFFFF !important;
+
             border-color: #FFFF00 !important;
+
         }
-        .high-contrast button, 
+
+
+        .high-contrast button,
         .high-contrast a,
         .high-contrast article,
         .high-contrast details {
+
             border: 2px solid #FFFF00 !important;
+
         }
+
+
+        .high-contrast .text-gray-500,
         .high-contrast .text-gray-600,
         .high-contrast .text-gray-700,
         .high-contrast .text-gray-800,
         .high-contrast .text-gray-900 {
+
             color: #FFFFFF !important;
+
         }
+
+
         .high-contrast .text-brandBlue,
         .high-contrast .text-brandGreen,
         .high-contrast .text-brandYellow {
+
             color: #FFFF00 !important;
+
         }
-        .high-contrast input {
-            background-color: #333 !important;
-            color: #FFF !important;
+
+
+        .high-contrast input,
+        .high-contrast select,
+        .high-contrast textarea {
+
+            background-color: #333333 !important;
+
+            color: #FFFFFF !important;
+
             border-color: #FFFF00 !important;
+
         }
+
+
+        /* =================================================
+           LOADING
+           ================================================= */
+
+        .loading-overlay {
+
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(255,255,255,0.94);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            z-index: 9999;
+
+            transition: opacity 0.3s ease;
+
+        }
+
+
+        .loading-overlay.hidden {
+
+            opacity: 0;
+
+            pointer-events: none;
+
+        }
+
+
+        /* =================================================
+           TOAST
+           ================================================= */
+
+        #toastContainer {
+
+            position: fixed;
+
+            right: 20px;
+
+            bottom: 20px;
+
+            z-index: 10000;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+
+            max-width: 380px;
+
+        }
+
+
+        .toast {
+
+            padding: 15px 18px;
+
+            border-radius: 12px;
+
+            color: white;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+
+            animation: toastIn 0.3s ease;
+
+        }
+
+
+        .toast-success {
+            background: #2E7D32;
+        }
+
+
+        .toast-error {
+            background: #C62828;
+        }
+
+
+        .toast-info {
+            background: #1565C0;
+        }
+
+
+        @keyframes toastIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* =================================================
+           CARD DE CONTEÚDO
+           ================================================= */
+
+        .dynamic-content-card {
+
+            animation: fadeUp 0.4s ease;
+
+        }
+
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(10px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+
+            }
+
+        }
+
+
+        /* =================================================
+           IMAGEM
+           ================================================= */
+
+        .content-image {
+
+            width: 100%;
+
+            height: 200px;
+
+            object-fit: cover;
+
+            border-radius: 14px;
+
+        }
+
+
+        /* =================================================
+           ESTADO DE ERRO DA API
+           ================================================= */
+
+        .api-warning {
+
+            display: none;
+
+        }
+
+
+        .api-warning.show {
+
+            display: block;
+
+        }
+
     </style>
+
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans leading-relaxed min-h-screen flex flex-col" id="body-root">
 
-    <!-- BARRA DE ACESSIBILIDADE FIXA (TOPO) -->
-    <div class="bg-gray-800 text-white px-4 py-2 text-sm sticky top-0 z-50 shadow-md">
-        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-            <div class="flex items-center gap-2 font-medium">
-                <i class="fa-solid fa-universal-access text-brandYellow text-lg"></i>
-                <span>Ferramentas de Acessibilidade:</span>
-            </div>
-            <div class="flex items-center gap-4 flex-wrap">
-                <!-- Controle de Fonte -->
-                <div class="flex items-center bg-gray-700 rounded-lg p-1 gap-1">
-                    <span class="text-xs mr-1 pl-1">Tamanho da Letra:</span>
-                    <button onclick="changeFontSize(-1)" class="px-2 py-1 bg-gray-600 hover:bg-gray-500 rounded text-sm font-bold active:scale-95" title="Diminuir texto">A-</button>
-                    <button onclick="resetFontSize()" class="px-2 py-1 bg-gray-600 hover:bg-gray-500 rounded text-xs active:scale-95" title="Tamanho normal">A</button>
-                    <button onclick="changeFontSize(1)" class="px-2 py-1 bg-gray-600 hover:bg-gray-500 rounded text-base font-bold active:scale-95" title="Aumentar texto">A+</button>
-                </div>
-                <!-- Alto Contraste -->
-                <button onclick="toggleHighContrast()" class="flex items-center gap-2 px-3 py-1 bg-brandBlue hover:bg-brandBlue-dark rounded font-medium text-sm transition">
-                    <i class="fa-solid fa-circle-half-stroke"></i>
-                    <span>Alto Contraste</span>
-                </button>
-            </div>
+
+<body id="body-root"
+      class="bg-gray-50 text-gray-800 font-sans leading-relaxed min-h-screen flex flex-col">
+
+
+<!-- =====================================================
+     CONFIGURAÇÃO DA API
+     ===================================================== -->
+
+<script>
+
+    /*
+     * IMPORTANTE:
+     *
+     * Coloque aqui a URL do seu Google Apps Script
+     * implantado como "Aplicativo da Web".
+     *
+     * Exemplo:
+     *
+     * https://script.google.com/macros/s/SEU_ID/exec
+     */
+
+    const SCRIPT_URL =
+        'COLOQUE_A_URL_DO_SEU_WEBAPP_AQUI';
+
+
+</script>
+
+
+<!-- =====================================================
+     TELA DE CARREGAMENTO
+     ===================================================== -->
+
+<div id="loadingOverlay"
+     class="loading-overlay">
+
+    <div class="text-center">
+
+        <div class="w-16 h-16
+                    border-4
+                    border-brandGreen
+                    border-t-transparent
+                    rounded-full
+                    animate-spin
+                    mx-auto
+                    mb-5">
         </div>
+
+        <h2 class="text-xl
+                   font-bold
+                   text-brandGreen">
+
+            Carregando conteúdos...
+
+        </h2>
+
+        <p class="text-gray-600 mt-2">
+
+            Aguarde um momento.
+
+        </p>
+
     </div>
 
-    <!-- CABEÇALHO DA PÁGINA (HERO HEADER) -->
-    <header class="bg-white border-b border-gray-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
-            <!-- LOGO CONCEPT -->
-            <a href="#" class="flex items-center gap-3 group">
-                <div class="w-14 h-14 bg-gradient-to-tr from-brandGreen to-brandBlue rounded-full flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
-                    <i class="fa-solid fa-heart-pulse text-2xl"></i>
-                </div>
-                <div>
-                    <h1 class="text-2xl md:text-3xl font-bold text-brandGreen-dark leading-tight">
-                        Projeto de Vida <span class="text-brandBlue">50+</span>
-                    </h1>
-                    <p class="text-sm md:text-base text-gray-600 font-medium">Saúde, Autonomia e Qualidade de Vida</p>
-                </div>
-            </a>
+</div>
 
-            <!-- BUSCA RÁPIDA -->
-            <div class="w-full md:w-80">
-                <div class="relative">
-                    <input type="text" id="searchInput" placeholder="O que você procura hoje? (ex: caminhada, exames)" 
-                           class="w-full pl-10 pr-4 py-3 rounded-full border-2 border-gray-300 focus:border-brandGreen focus:outline-none text-base">
-                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-4 text-gray-400 text-lg"></i>
-                </div>
-            </div>
+
+<!-- =====================================================
+     TOAST
+     ===================================================== -->
+
+<div id="toastContainer"></div>
+
+
+<!-- =====================================================
+     ACESSIBILIDADE
+     ===================================================== -->
+
+<div class="bg-gray-800
+            text-white
+            px-4
+            py-2
+            text-sm
+            sticky
+            top-0
+            z-50
+            shadow-md">
+
+    <div class="max-w-7xl
+                mx-auto
+                flex
+                flex-wrap
+                justify-between
+                items-center
+                gap-2">
+
+        <div class="flex
+                    items-center
+                    gap-2
+                    font-medium">
+
+            <i class="fa-solid
+                      fa-universal-access
+                      text-brandYellow
+                      text-lg">
+            </i>
+
+            <span>
+
+                Ferramentas de Acessibilidade:
+
+            </span>
+
         </div>
 
-        <!-- NAVEGAÇÃO PRINCIPAL -->
-        <nav class="bg-brandGreen text-white border-t border-brandGreen-dark">
-            <div class="max-w-7xl mx-auto px-4">
-                <ul class="flex flex-wrap justify-center md:justify-start gap-1 md:gap-2 py-2 text-base md:text-lg font-semibold">
-                    <li><button onclick="scrollToSection('inicio')" class="px-4 py-2 rounded-lg hover:bg-brandGreen-dark transition flex items-center gap-2"><i class="fa-solid fa-house"></i> Início</button></li>
-                    <li><button onclick="scrollToSection('categorias')" class="px-4 py-2 rounded-lg hover:bg-brandGreen-dark transition flex items-center gap-2"><i class="fa-solid fa-list"></i> Áreas de Saúde</button></li>
-                    <li><button onclick="scrollToSection('cadastro-usuario')" class="px-4 py-2 rounded-lg bg-brandGreen-dark hover:bg-brandGreen transition flex items-center gap-2"><i class="fa-solid fa-user-plus"></i> Cadastro</button></li>
-                    <li><button onclick="scrollToSection('historias')" class="px-4 py-2 rounded-lg hover:bg-brandGreen-dark transition flex items-center gap-2"><i class="fa-solid fa-star"></i> Histórias</button></li>
-                    <li><button onclick="scrollToSection('faq')" class="px-4 py-2 rounded-lg hover:bg-brandGreen-dark transition flex items-center gap-2"><i class="fa-solid fa-circle-question"></i> Dúvidas</button></li>
-                    <li><button onclick="scrollToSection('contato')" class="px-4 py-2 rounded-lg hover:bg-brandGreen-dark transition flex items-center gap-2"><i class="fa-solid fa-envelope"></i> Contato</button></li>
-                </ul>
-            </div>
-        </nav>
-    </header>
 
-    <!-- BANNER BOAS-VINDAS / DESTAQUE -->
-    <section id="inicio" class="bg-gradient-to-r from-brandBlue-light via-white to-brandGreen-light py-10 md:py-16 border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
-            <div class="space-y-6 text-center md:text-left">
-                <span class="inline-block bg-brandYellow-light text-brandYellow-dark px-4 py-1.5 rounded-full font-bold text-base border border-brandYellow">
-                    <i class="fa-solid fa-sun mr-1"></i> Bem-vindo ao seu Portal de Bem-Estar
+        <div class="flex
+                    items-center
+                    gap-4
+                    flex-wrap">
+
+
+            <!-- TAMANHO DA LETRA -->
+
+            <div class="flex
+                        items-center
+                        bg-gray-700
+                        rounded-lg
+                        p-1
+                        gap-1">
+
+                <span class="text-xs
+                             mr-1
+                             pl-1">
+
+                    Tamanho da Letra:
+
                 </span>
-                <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900 leading-tight">
-                    Vivendo com mais saúde, autonomia e alegria após os 50 anos.
-                </h2>
-                <p class="text-lg md:text-xl text-gray-700">
-                    Um portal completo com orientações práticas, dicas confiáveis e conteúdos educativos feitos especialmente para você planejar o seu envelhecimento ativo.
-                </p>
-                
-                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-2">
-                    <button onclick="scrollToSection('categorias')" class="px-8 py-4 bg-brandGreen hover:bg-brandGreen-dark text-white rounded-xl text-lg font-bold shadow-lg transform active:scale-95 flex items-center justify-center gap-3">
-                        <span>Explorar Conteúdos</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                    <button onclick="readAloudText('Vivendo com mais saúde, autonomia e alegria após os 50 anos. Um portal completo com orientações práticas para você.')" class="px-6 py-4 bg-white hover:bg-gray-100 text-brandBlue border-2 border-brandBlue rounded-xl text-lg font-bold shadow flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-volume-high text-xl"></i>
-                        <span>Ouvir Texto</span>
-                    </button>
-                </div>
+
+
+                <button
+                    onclick="changeFontSize(-1)"
+                    class="px-2
+                           py-1
+                           bg-gray-600
+                           hover:bg-gray-500
+                           rounded
+                           text-sm
+                           font-bold">
+
+                    A-
+
+                </button>
+
+
+                <button
+                    onclick="resetFontSize()"
+                    class="px-2
+                           py-1
+                           bg-gray-600
+                           hover:bg-gray-500
+                           rounded
+                           text-xs">
+
+                    A
+
+                </button>
+
+
+                <button
+                    onclick="changeFontSize(1)"
+                    class="px-2
+                           py-1
+                           bg-gray-600
+                           hover:bg-gray-500
+                           rounded
+                           text-base
+                           font-bold">
+
+                    A+
+
+                </button>
+
             </div>
 
-            <div class="relative flex justify-center">
-                <!-- Ilustração Simbolizando Terceira Idade Ativa -->
-                <div class="w-full max-w-md bg-white p-6 rounded-2xl shadow-xl border-4 border-brandGreen-light text-center">
-                    <div class="w-full h-64 bg-gray-200 rounded-xl mb-4 overflow-hidden flex items-center justify-center bg-cover bg-center relative" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80');">
-                        <div class="absolute inset-0 bg-black/20"></div>
-                        <span class="relative z-10 text-white font-bold bg-brandGreen/90 px-4 py-2 rounded-lg text-lg shadow-md">
-                            Atividade e Disposição
-                        </span>
-                    </div>
-                    <p class="text-brandBlue font-bold text-lg">"O envelhecimento ativo começa com pequenas decisões diárias."</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- SEÇÃO PRINCIPAL DE CONTEÚDO: CATEGORIAS (TEMAS) -->
-    <main id="categorias" class="max-w-7xl mx-auto px-4 py-12 flex-grow">
-        <div class="text-center mb-10">
-            <h3 class="text-2xl md:text-4xl font-bold text-gray-900">Categorias de Orientação</h3>
-            <p class="text-lg text-gray-600 mt-2">Escolha o assunto que deseja aprender ou praticar hoje:</p>
-        </div>
+            <!-- CONTRASTE -->
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            
-            <!-- 1. Alimentação Saudável -->
-            <article class="bg-white rounded-2xl p-6 shadow-md border-2 border-gray-100 hover:border-brandGreen transition hover:shadow-lg flex flex-col justify-between">
-                <div>
-                    <div class="w-14 h-14 bg-brandGreen-light text-brandGreen rounded-2xl flex items-center justify-center text-2xl mb-4">
-                        <i class="fa-solid fa-apple-whole"></i>
-                    </div>
-                    <h4 class="text-xl font-bold text-gray-900 mb-2">1. Alimentação Saudável</h4>
-                    <p class="text-gray-600 mb-4">Descubra como organizar sua rotina alimentar, a importância da hidratação e receitas nutritivas para os 50+.</p>
-                </div>
-                <button onclick="openCategoryModal('Alimentação Saudável')" class="w-full py-3 bg-brandGreen-light text-brandGreen-dark font-bold rounded-xl hover:bg-brandGreen hover:text-white transition">
-                    Ver Conteúdos <i class="fa-solid fa-chevron-right ml-1"></i>
-                </button>
-            </article>
+            <button
+                onclick="toggleHighContrast()"
+                class="flex
+                       items-center
+                       gap-2
+                       px-3
+                       py-1
+                       bg-brandBlue
+                       hover:bg-brandBlue-dark
+                       rounded
+                       font-medium">
 
-            <!-- 2. Exercícios Físicos -->
-            <article class="bg-white rounded-2xl p-6 shadow-md border-2 border-gray-100 hover:border-brandBlue transition hover:shadow-lg flex flex-col justify-between">
-                <div>
-                    <div class="w-14 h-14 bg-brandBlue-light text-brandBlue rounded-2xl flex items-center justify-center text-2xl mb-4">
-                        <i class="fa-solid fa-person-walking"></i>
-                    </div>
-                    <h4 class="text-xl font-bold text-gray-900 mb-2">2. Exercícios Físicos</h4>
-                    <p class="text-gray-600 mb-4">Guia de caminhadas, alongamentos e exercícios para melhorar a mobilidade e o fortalecimento muscular com segurança.</p>
-                </div>
-                <button onclick="openCategoryModal('Exercícios Físicos')" class="w-full py-3 bg-brandBlue-light text-brandBlue-dark font-bold rounded-xl hover:bg-brandBlue hover:text-white transition">
-                    Ver Conteúdos <i class="fa-solid fa-chevron-right ml-1"></i>
-                </button>
-            </article>
+                <i class="fa-solid fa-circle-half-stroke"></i>
 
-            <!-- 3. Saúde Mental -->
-            <article class="bg-white rounded-2xl p-6 shadow-md border-2 border-gray-100 hover:border-brandYellow transition hover:shadow-lg flex flex-col justify-between">
-                <div>
-                    <div class="w-14 h-14 bg-brandYellow-light text-brandYellow-dark rounded-2xl flex items-center justify-center text-2xl mb-4">
-                        <i class="fa-solid fa-brain"></i>
-                    </div>
-                    <h4 class="text-xl font-bold text-gray-900 mb-2">3. Saúde Mental</h4>
-                    <p class="text-gray-600 mb-4">Dicas para o autoconhecimento, combate à solidão, fortalecimento emocional e construção de novos projetos de vida.</p>
-                </div>
-                <button onclick="openCategoryModal('Saúde Mental')" class="w-full py-3 bg-brandYellow-light text-brandYellow-dark font-bold rounded-xl hover:bg-brandYellow hover:text-white transition">
-                    Ver Conteúdos <i class="fa-solid fa-chevron-right ml-1"></i>
-                </button>
-            </article>
+                <span>
 
-            <!-- 4. Prevenção de Doenças -->
-            <article class="bg-white rounded-2xl p-6 shadow-md border-2 border-gray-100 hover:border-brandGreen transition hover:shadow-lg flex flex-col justify-between">
-                <div>
-                    <div class="w-14 h-14 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center text-2xl mb-4">
-                        <i class="fa-solid fa-shield-heart"></i>
-                    </div>
-                    <h4 class="text-xl font-bold text-gray-900 mb-2">4. Prevenção de Doenças</h4>
-                    <p class="text-gray-600 mb-4">Orientações sobre a importância dos exames preventivos rotineiros e cuidados com a saúde geral.</p>
-                </div>
-                <button onclick="openCategoryModal('Prevenção de Doenças')" class="w-full py-3 bg-red-50 text-red-700 font-bold rounded-xl hover:bg-red-600 hover:text-white transition">
-                    Ver Conteúdos <i class="fa-solid fa-chevron-right ml-1"></i>
-                </button>
-            </article>
+                    Alto Contraste
 
-            <!-- 5. Qualidade de Vida -->
-            <article class="bg-white rounded-2xl p-6 shadow-md border-2 border-gray-100 hover:border-brandBlue transition hover:shadow-lg flex flex-col justify-between">
-                <div>
-                    <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-2xl mb-4">
-                        <i class="fa-solid fa-sun"></i>
-                    </div>
-                    <h4 class="text-xl font-bold text-gray-900 mb-2">5. Qualidade de Vida</h4>
-                    <p class="text-gray-600 mb-4">Conteúdos sobre rotina equilibrada, hábitos de sono reparador, momentos de lazer e manutenção da autonomia.</p>
-                </div>
-                <button onclick="openCategoryModal('Qualidade de Vida')" class="w-full py-3 bg-purple-50 text-purple-700 font-bold rounded-xl hover:bg-purple-600 hover:text-white transition">
-                    Ver Conteúdos <i class="fa-solid fa-chevron-right ml-1"></i>
-                </button>
-            </article>
+                </span>
 
-            <!-- 6. Vida Social e Bem-Estar -->
-            <article class="bg-white rounded-2xl p-6 shadow-md border-2 border-gray-100 hover:border-brandYellow transition hover:shadow-lg flex flex-col justify-between">
-                <div>
-                    <div class="w-14 h-14 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center text-2xl mb-4">
-                        <i class="fa-solid fa-people-group"></i>
-                    </div>
-                    <h4 class="text-xl font-bold text-gray-900 mb-2">6. Vida Social & Convivência</h4>
-                    <p class="text-gray-600 mb-4">Estimule os laços familiares, amizades, participação comunitária e novas experiências culturais.</p>
-                </div>
-                <button onclick="openCategoryModal('Vida Social e Bem-Estar')" class="w-full py-3 bg-teal-50 text-teal-700 font-bold rounded-xl hover:bg-teal-600 hover:text-white transition">
-                    Ver Conteúdos <i class="fa-solid fa-chevron-right ml-1"></i>
-                </button>
-            </article>
-
-            <!-- 7. Empreendedorismo & Finanças -->
-            <article class="bg-white rounded-2xl p-6 shadow-md border-2 border-gray-100 hover:border-brandGreen transition hover:shadow-lg flex flex-col justify-between md:col-span-2 lg:col-span-1">
-                <div>
-                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-4">
-                        <i class="fa-solid fa-chart-line"></i>
-                    </div>
-                    <h4 class="text-xl font-bold text-gray-900 mb-2">7. Empreendedorismo & Finanças</h4>
-                    <p class="text-gray-600 mb-4">Oportunidades profissionais, dicas para pequenos negócios pessoais e organização financeira sustentável.</p>
-                </div>
-                <button onclick="openCategoryModal('Empreendedorismo e Investimentos Financeiros')" class="w-full py-3 bg-emerald-50 text-emerald-700 font-bold rounded-xl hover:bg-emerald-600 hover:text-white transition">
-                    Ver Conteúdos <i class="fa-solid fa-chevron-right ml-1"></i>
-                </button>
-            </article>
-
-        </div>
-    </main>
-
-    <!-- SEÇÃO: HISTÓRIAS INSPIRADORAS -->
-    <section id="historias" class="bg-brandBlue-light py-12 border-t border-b border-brandBlue/10">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
-                <div>
-                    <h3 class="text-2xl md:text-3xl font-bold text-gray-900">8. Histórias Inspiradoras</h3>
-                    <p class="text-lg text-gray-700">Depoimentos e exemplos reais de pessoas ativas após os 50 anos.</p>
-                </div>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-6">
-                <!-- Card História 1 -->
-                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-4 mb-4">
-                            <div class="w-16 h-16 rounded-full bg-brandBlue text-white font-bold text-2xl flex items-center justify-center">
-                                MS
-                            </div>
-                            <div>
-                                <h5 class="text-xl font-bold text-gray-900">Maria Silva, 62 anos</h5>
-                                <p class="text-sm text-brandBlue font-semibold">Começou a correr aos 58 anos</p>
-                            </div>
-                        </div>
-                        <p class="text-gray-700 text-lg italic mb-4">
-                            "Achei que depois de aposentada não teria novos desafios. Descobri na corrida de rua um novo grupo de amigos e uma disposição que não tinha aos 40!"
-                        </p>
-                    </div>
-                    <button onclick="alert('Depoimento completo: Maria hoje participa de provas de 5km e inspira a família inteira a se movimentar!')" class="text-brandBlue font-bold text-left hover:underline">
-                        Ler depoimento completo <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </button>
-                </div>
-
-                <!-- Card História 2 -->
-                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-4 mb-4">
-                            <div class="w-16 h-16 rounded-full bg-brandGreen text-white font-bold text-2xl flex items-center justify-center">
-                                JS
-                            </div>
-                            <div>
-                                <h5 class="text-xl font-bold text-gray-900">João Santos, 68 anos</h5>
-                                <p class="text-sm text-brandGreen font-semibold">Abriu um pequeno negócio de marcenaria</p>
-                            </div>
-                        </div>
-                        <p class="text-gray-700 text-lg italic mb-4">
-                            "Transformei um hobby antigo em uma renda extra. Trabalhar com as mãos me mantém focado, ativo e muito orgulhoso da minha trajetória."
-                        </p>
-                    </div>
-                    <button onclick="alert('Depoimento completo: João aprendeu a divulgar seus produtos na internet com a ajuda dos netos. Hoje vende para todo o estado!')" class="text-brandGreen font-bold text-left hover:underline">
-                        Ler depoimento completo <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO: CADASTRO DE USUÁRIO COMPLETO -->
-    <section id="cadastro-usuario" class="bg-gradient-to-br from-brandBlue-light via-white to-brandGreen-light py-16 border-t border-b border-gray-200">
-        <div class="max-w-3xl mx-auto px-4">
-            <div class="bg-white rounded-3xl shadow-2xl border-2 border-brandBlue/20 p-8 md:p-12 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-32 h-32 bg-brandBlue/10 rounded-bl-full pointer-events-none"></div>
-                
-                <div class="text-center mb-8">
-                    <div class="w-16 h-16 bg-brandBlue text-white rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 shadow-md">
-                        <i class="fa-solid fa-user-plus"></i>
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-extrabold text-gray-900">Faça Seu Cadastro no Portal</h3>
-                    <p class="text-gray-600 mt-2 text-base md:text-lg">Cadastre-se para participar de nossas atividades e receber conteúdos exclusivos para a melhor idade.</p>
-                </div>
-
-                <form id="userRegistrationForm" onsubmit="handleUserRegistration(event)" class="space-y-5">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div>
-                            <label class="block text-gray-700 font-bold mb-2 text-sm" for="regName">Nome Completo *</label>
-                            <input type="text" id="regName" required placeholder="Digite seu nome completo"
-                                   class="w-full px-4 py-3.5 rounded-xl border-2 border-gray-300 focus:border-brandBlue focus:outline-none text-base">
-                        </div>
-                        <div>
-                            <label class="block text-gray-700 font-bold mb-2 text-sm" for="regContact">E-mail ou WhatsApp *</label>
-                            <input type="text" id="regContact" required placeholder="seu@email.com ou (11) 99999-9999"
-                                   class="w-full px-4 py-3.5 rounded-xl border-2 border-gray-300 focus:border-brandBlue focus:outline-none text-base">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div>
-                            <label class="block text-gray-700 font-bold mb-2 text-sm" for="regBirthDate">Data de Nascimento</label>
-                            <input type="date" id="regBirthDate"
-                                   class="w-full px-4 py-3.5 rounded-xl border-2 border-gray-300 focus:border-brandBlue focus:outline-none text-base">
-                        </div>
-                        <div>
-                            <label class="block text-gray-700 font-bold mb-2 text-sm" for="regInterest">Principal Interesse</label>
-                            <select id="regInterest" class="w-full px-4 py-3.5 rounded-xl border-2 border-gray-300 focus:border-brandBlue focus:outline-none text-base bg-white">
-                                <option value="Alimentação Saudável">Alimentação Saudável</option>
-                                <option value="Exercícios Físicos">Exercícios Físicos</option>
-                                <option value="Saúde Mental">Saúde Mental</option>
-                                <option value="Prevenção de Doenças">Prevenção de Doenças</option>
-                                <option value="Qualidade de Vida">Qualidade de Vida</option>
-                                <option value="Vida Social e Bem-Estar">Vida Social e Bem-Estar</option>
-                                <option value="Empreendedorismo e Investimentos Financeiros">Empreendedorismo e Finanças</option>
-                                <option value="Geral" selected>Geral / Todos os Assuntos</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-3 pt-2">
-                        <input type="checkbox" id="regTerms" required class="w-5 h-5 text-brandBlue rounded border-gray-300 focus:ring-brandBlue cursor-pointer">
-                        <label for="regTerms" class="text-sm text-gray-700 cursor-pointer">
-                            Concordo em receber conteúdos educativos e informativos do Projeto de Vida 50+. *
-                        </label>
-                    </div>
-
-                    <button type="submit" id="regSubmitBtn" class="w-full py-4 bg-brandBlue hover:bg-brandBlue-dark text-white font-bold rounded-xl text-lg shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-check"></i>
-                        <span>Concluir Meu Cadastro</span>
-                    </button>
-                </form>
-
-                <div id="regSuccessBox" class="hidden text-center py-8 space-y-4">
-                    <div class="w-16 h-16 bg-brandGreen text-white rounded-full flex items-center justify-center text-3xl mx-auto shadow-md animate-bounce">
-                        <i class="fa-solid fa-circle-check"></i>
-                    </div>
-                    <h4 class="text-2xl font-bold text-gray-900">Cadastro Realizado com Sucesso!</h4>
-                    <p class="text-gray-600 text-lg">Parabéns! Seus dados foram salvos com sucesso em nosso sistema integrado. Seja muito bem-vindo(a) ao Projeto de Vida 50+.</p>
-                    <button onclick="resetRegistrationForm()" class="px-6 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl transition">
-                        Fazer Novo Cadastro
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SEÇÃO: CADASTRO / BOLETIM INFORMATIVO (AÇÃO SECUNDÁRIA) -->
-    <section class="bg-brandGreen text-white py-12">
-        <div class="max-w-4xl mx-auto px-4 text-center space-y-6">
-            <i class="fa-regular fa-paper-plane text-4xl text-brandYellow"></i>
-            <h3 class="text-2xl md:text-4xl font-bold">Receba dicas práticas no seu e-mail ou WhatsApp</h3>
-            <p class="text-lg opacity-90">Cadastre-se gratuitamente para receber nossos artigos, conteúdos motivacionais e novidades sobre saúde e bem-estar.</p>
-            
-            <form onsubmit="handleSubscribe(event)" class="flex flex-col md:flex-row gap-3 max-w-3xl mx-auto" id="subscribeForm">
-                <input type="text" id="subscriberName" placeholder="Seu Nome" required 
-                       class="px-4 py-3.5 rounded-xl text-gray-800 text-base flex-1 focus:outline-none focus:ring-2 focus:ring-brandYellow border-none">
-                
-                <input type="text" id="subscriberContact" placeholder="E-mail ou WhatsApp" required 
-                       class="px-4 py-3.5 rounded-xl text-gray-800 text-base flex-1 focus:outline-none focus:ring-2 focus:ring-brandYellow border-none">
-                
-                <select id="subscriberInterest" class="px-4 py-3.5 rounded-xl text-gray-800 text-base flex-1 focus:outline-none focus:ring-2 focus:ring-brandYellow border-none cursor-pointer">
-                    <option value="" disabled selected>Qual seu maior interesse?</option>
-                    <option value="Alimentação Saudável">Alimentação Saudável</option>
-                    <option value="Exercícios Físicos">Exercícios Físicos</option>
-                    <option value="Saúde Mental">Saúde Mental</option>
-                    <option value="Empreendedorismo e Finanças">Empreendedorismo e Finanças</option>
-                    <option value="Geral">Assuntos Gerais</option>
-                </select>
-
-                <button type="submit" id="submitBtn" class="px-6 py-3.5 bg-brandYellow hover:bg-brandYellow-dark text-gray-900 font-bold rounded-xl transition shadow-md active:scale-95 whitespace-nowrap">
-                    Quero Receber
-                </button>
-            </form>
-            <p id="subscribeSuccess" class="hidden text-brandYellow-light font-bold text-lg bg-brandGreen-dark py-3 px-6 rounded-xl inline-block">
-                <i class="fa-solid fa-circle-check mr-2"></i> Cadastro realizado com sucesso! Em breve entraremos em contato.
-            </p>
-        </div>
-    </section>
-
-    <!-- SEÇÃO: PERGUNTAS FREQUENTES (FAQ) -->
-    <section id="faq" class="max-w-5xl mx-auto px-4 py-12">
-        <div class="text-center mb-8">
-            <h3 class="text-2xl md:text-3xl font-bold text-gray-900">9. Perguntas Frequentes</h3>
-            <p class="text-gray-600 text-lg">Respostas rápidas para as principais dúvidas dos nossos leitores</p>
-        </div>
-
-        <div class="space-y-4">
-            <!-- FAQ Item 1 -->
-            <details class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 group">
-                <summary class="font-bold text-lg text-gray-900 cursor-pointer flex justify-between items-center">
-                    <span>Como iniciar uma vida mais saudável após os 50 anos?</span>
-                    <i class="fa-solid fa-chevron-down text-brandGreen group-open:rotate-180 transition"></i>
-                </summary>
-                <p class="mt-3 text-gray-700 text-base leading-relaxed pl-2 border-l-4 border-brandGreen">
-                    Comece com pequenas mudanças sustentáveis: aumente a ingestão diária de água, faça caminhadas leves de 15 a 20 minutos e consulte um profissional de saúde para um check-up inicial.
-                </p>
-            </details>
-
-            <!-- FAQ Item 2 -->
-            <details class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 group">
-                <summary class="font-bold text-lg text-gray-900 cursor-pointer flex justify-between items-center">
-                    <span>Quais hábitos ajudam no envelhecimento ativo?</span>
-                    <i class="fa-solid fa-chevron-down text-brandGreen group-open:rotate-180 transition"></i>
-                </summary>
-                <p class="mt-3 text-gray-700 text-base leading-relaxed pl-2 border-l-4 border-brandBlue">
-                    Manter o cérebro estimulado (leitura, cursos, jogos de raciocínio), praticar exercícios físicos regularmente, manter uma boa rede de contatos sociais e dormir bem são os pilares fundamentais.
-                </p>
-            </details>
-
-            <!-- FAQ Item 3 -->
-            <details class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 group">
-                <summary class="font-bold text-lg text-gray-900 cursor-pointer flex justify-between items-center">
-                    <span>Como ter acesso a novos conteúdos do portal?</span>
-                    <i class="fa-solid fa-chevron-down text-brandGreen group-open:rotate-180 transition"></i>
-                </summary>
-                <p class="mt-3 text-gray-700 text-base leading-relaxed pl-2 border-l-4 border-brandYellow">
-                    Você pode navegar diretamente pelas categorias em nosso site ou cadastrar seu e-mail acima para receber resumos semanais de orientações.
-                </p>
-            </details>
-        </div>
-    </section>
-
-    <!-- RODAPÉ & CONTATO -->
-    <footer id="contato" class="bg-gray-900 text-white pt-12 pb-6 border-t-4 border-brandGreen">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-            <!-- Sobre -->
-            <div>
-                <div class="flex items-center gap-2 mb-4">
-                    <i class="fa-solid fa-heart-pulse text-brandGreen text-2xl"></i>
-                    <span class="text-xl font-bold">Projeto de Vida 50+</span>
-                </div>
-                <p class="text-gray-400 text-sm leading-relaxed">
-                    Um portal com orientações práticas e confiáveis para ajudar pessoas com mais de 50 anos a viverem com mais saúde, autonomia e qualidade de vida.
-                </p>
-            </div>
-
-            <!-- Canais de Contato -->
-            <div>
-                <h4 class="text-lg font-bold text-brandYellow mb-4">Canais Oficiais de Contato</h4>
-                <ul class="space-y-3 text-gray-300">
-                    <li class="flex items-center gap-3">
-                        <i class="fa-brands fa-whatsapp text-green-400 text-xl"></i>
-                        <span>WhatsApp: (11) 99999-8888</span>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <i class="fa-regular fa-envelope text-blue-400 text-xl"></i>
-                        <span>E-mail: contato@projetodevida50.com.br</span>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <i class="fa-brands fa-instagram text-pink-400 text-xl"></i>
-                        <span>Instagram: @projetodevida50plus</span>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Links Úteis -->
-            <div>
-                <h4 class="text-lg font-bold text-brandYellow mb-4">Navegação Rápida</h4>
-                <ul class="space-y-2 text-gray-300 text-sm">
-                    <li><a href="#inicio" class="hover:underline">Página Inicial</a></li>
-                    <li><a href="#categorias" class="hover:underline">Saúde & Bem-Estar</a></li>
-                    <li><a href="#historias" class="hover:underline">Depoimentos</a></li>
-                    <li><a href="#faq" class="hover:underline">Dúvidas Frequentes</a></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="max-w-7xl mx-auto px-4 border-t border-gray-800 pt-6 text-center text-gray-500 text-sm">
-            <p>© 2026 Projeto de Vida para a Terceira Idade. Todos os direitos reservados.</p>
-            <p class="mt-1 text-xs">Conteúdo estritamente educativo e informativo. Sempre consulte seu médico antes de iniciar novos hábitos físicos ou alimentares.</p>
-        </div>
-    </footer>
-
-    <!-- MODAL DE DETALHES DA CATEGORIA (POPUP EDUCATIVO) -->
-    <div id="categoryModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <button onclick="closeCategoryModal()" class="absolute top-4 right-4 w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center text-gray-700 text-xl font-bold transition">
-                ✕
             </button>
-            
-            <div class="flex items-center gap-3 mb-6 border-b pb-4">
-                <i class="fa-solid fa-book-open text-3xl text-brandGreen"></i>
-                <h3 id="modalTitle" class="text-2xl font-bold text-gray-900">Título da Categoria</h3>
-            </div>
 
-            <div id="modalContent" class="space-y-4 text-gray-700 text-lg leading-relaxed">
-                <!-- Conteúdo dinâmico via Javascript -->
-            </div>
-
-            <div class="mt-8 pt-4 border-t border-gray-200 flex justify-end">
-                <button onclick="closeCategoryModal()" class="px-6 py-2.5 bg-brandGreen text-white font-bold rounded-xl hover:bg-brandGreen-dark transition shadow-md active:scale-95">
-                    Entendi / Fechar
-                </button>
-            </div>
         </div>
+
     </div>
 
-    <!-- JAVASCRIPT DE INTERATIVIDADE E ACESSIBILIDADE -->
-    <script>
-        // 1. Controle de Tamanho de Fonte para Acessibilidade
-        let currentFontSize = 100; // Porcentagem do tamanho padrão
+</div>
 
-        function changeFontSize(direction) {
-            currentFontSize += direction * 10;
-            if (currentFontSize < 80) currentFontSize = 80;
-            if (currentFontSize > 150) currentFontSize = 150;
-            document.body.style.fontSize = currentFontSize + '%';
-        }
 
-        function resetFontSize() {
-            currentFontSize = 100;
-            document.body.style.fontSize = '100%';
-        }
+<!-- =====================================================
+     CABEÇALHO
+     ===================================================== -->
 
-        // 2. Alternar Alto Contraste
-        function toggleHighContrast() {
-            document.body.classList.toggle('high-contrast');
-        }
+<header class="bg-white
+               border-b
+               border-gray-200
+               shadow-sm">
 
-        // 3. Scroll Suave até Seções
-        function scrollToSection(id) {
-            const element = document.getElementById(id);
-            if (element) {
-                element.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
+    <div class="max-w-7xl
+                mx-auto
+                px-4
+                py-6
+                flex
+                flex-col
+                md:flex-row
+                justify-between
+                items-center
+                gap-4">
 
-        // 4. Sintetizador de Voz (Leitor de Áudio Nativo do Navegador)
-        function readAloudText(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel(); // Cancela falas anteriores
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'pt-BR';
-                utterance.rate = 0.9; // Velocidade ligeiramente reduzida para clareza
-                window.speechSynthesis.speak(utterance);
-            } else {
-                alert('O recurso de leitura em voz alta não é suportado pelo seu navegador.');
-            }
-        }
 
-        // 5. Dados Educativos do Modal
-        const categoryData = {
-            'Alimentação Saudável': `
-                <h4 class="text-xl font-bold text-brandGreen mb-3">Pilares da Boa Alimentação na Maturidade</h4>
-                <ul class="list-disc pl-5 space-y-3 mb-4">
-                    <li><strong>Hidratação Constante:</strong> A sensação de sede diminui com a idade. Beba pelo menos 2 litros de água por dia.</li>
-                    <li><strong>Cálcio e Vitamina D:</strong> Essenciais para a saúde óssea. Inclua leite, iogurte, queijos brancos e banhos curtos de sol na rotina.</li>
-                    <li><strong>Fibras:</strong> Frutas, verduras e grãos integrais ajudam no trânsito intestinal e na prevenção de picos de glicose.</li>
-                </ul>
-                <div class="bg-brandGreen-light p-4 rounded-lg mt-4 text-brandGreen-dark">
-                    <strong>Dica de Ouro:</strong> Descasque mais e desembale menos. Prefira sempre alimentos in natura aos ultraprocessados!
+        <!-- LOGO -->
+
+        <a href="#inicio"
+           class="flex
+                  items-center
+                  gap-3">
+
+            <div class="w-14
+                        h-14
+                        bg-gradient-to-tr
+                        from-brandGreen
+                        to-brandBlue
+                        rounded-full
+                        flex
+                        items-center
+                        justify-center
+                        text-white
+                        shadow-md">
+
+                <i class="fa-solid
+                          fa-heart-pulse
+                          text-2xl">
+                </i>
+
+            </div>
+
+
+            <div>
+
+                <h1 class="text-2xl
+                           md:text-3xl
+                           font-bold
+                           text-brandGreen-dark">
+
+                    Projeto de Vida
+                    <span class="text-brandBlue">
+                        50+
+                    </span>
+
+                </h1>
+
+
+                <p class="text-sm
+                          md:text-base
+                          text-gray-600
+                          font-medium">
+
+                    Saúde, Autonomia e Qualidade de Vida
+
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <!-- BUSCA -->
+
+        <div class="w-full md:w-96">
+
+            <div class="relative">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="O que você procura hoje?"
+                    autocomplete="off"
+                    class="w-full
+                           pl-11
+                           pr-4
+                           py-3
+                           rounded-full
+                           border-2
+                           border-gray-300
+                           focus:border-brandGreen
+                           focus:outline-none
+                           text-base">
+
+
+                <i class="fa-solid
+                          fa-magnifying-glass
+                          absolute
+                          left-4
+                          top-4
+                          text-gray-400">
+                </i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         NAVEGAÇÃO
+         ================================================= -->
+
+    <nav class="bg-brandGreen
+               text-white
+               border-t
+               border-brandGreen-dark">
+
+        <div class="max-w-7xl
+                    mx-auto
+                    px-4">
+
+            <ul class="flex
+                       flex-wrap
+                       justify-center
+                       md:justify-start
+                       gap-1
+                       py-2
+                       text-base
+                       md:text-lg
+                       font-semibold">
+
+                <li>
+
+                    <button
+                        onclick="scrollToSection('inicio')"
+                        class="px-4
+                               py-2
+                               rounded-lg
+                               hover:bg-brandGreen-dark
+                               flex
+                               items-center
+                               gap-2">
+
+                        <i class="fa-solid fa-house"></i>
+
+                        Início
+
+                    </button>
+
+                </li>
+
+
+                <li>
+
+                    <button
+                        onclick="scrollToSection('categorias')"
+                        class="px-4
+                               py-2
+                               rounded-lg
+                               hover:bg-brandGreen-dark
+                               flex
+                               items-center
+                               gap-2">
+
+                        <i class="fa-solid fa-list"></i>
+
+                        Conteúdos
+
+                    </button>
+
+                </li>
+
+
+                <li>
+
+                    <button
+                        onclick="scrollToSection('cadastro-usuario')"
+                        class="px-4
+                               py-2
+                               rounded-lg
+                               bg-brandGreen-dark
+                               hover:bg-brandGreen
+                               flex
+                               items-center
+                               gap-2">
+
+                        <i class="fa-solid fa-user-plus"></i>
+
+                        Cadastro
+
+                    </button>
+
+                </li>
+
+
+                <li>
+
+                    <button
+                        onclick="scrollToSection('historias')"
+                        class="px-4
+                               py-2
+                               rounded-lg
+                               hover:bg-brandGreen-dark
+                               flex
+                               items-center
+                               gap-2">
+
+                        <i class="fa-solid fa-star"></i>
+
+                        Histórias
+
+                    </button>
+
+                </li>
+
+
+                <li>
+
+                    <button
+                        onclick="scrollToSection('faq')"
+                        class="px-4
+                               py-2
+                               rounded-lg
+                               hover:bg-brandGreen-dark
+                               flex
+                               items-center
+                               gap-2">
+
+                        <i class="fa-solid fa-circle-question"></i>
+
+                        Dúvidas
+
+                    </button>
+
+                </li>
+
+
+                <li>
+
+                    <button
+                        onclick="scrollToSection('contato')"
+                        class="px-4
+                               py-2
+                               rounded-lg
+                               hover:bg-brandGreen-dark
+                               flex
+                               items-center
+                               gap-2">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        Contato
+
+                    </button>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+
+<section id="inicio"
+         class="bg-gradient-to-r
+                from-brandBlue-light
+                via-white
+                to-brandGreen-light
+                py-10
+                md:py-16
+                border-b
+                border-gray-200">
+
+    <div class="max-w-7xl
+                mx-auto
+                px-4
+                grid
+                md:grid-cols-2
+                gap-8
+                items-center">
+
+
+        <div class="space-y-6
+                    text-center
+                    md:text-left">
+
+            <span class="inline-block
+                         bg-brandYellow-light
+                         text-brandYellow-dark
+                         px-4
+                         py-1.5
+                         rounded-full
+                         font-bold">
+
+                <i class="fa-solid fa-sun mr-1"></i>
+
+                Bem-vindo ao seu Portal de Bem-Estar
+
+            </span>
+
+
+            <h2 class="text-3xl
+                       md:text-5xl
+                       font-extrabold
+                       text-gray-900">
+
+                Vivendo com mais saúde,
+                autonomia e alegria após os
+                50 anos.
+
+            </h2>
+
+
+            <p class="text-lg
+                      md:text-xl
+                      text-gray-700">
+
+                Um portal completo com orientações
+                práticas, dicas confiáveis e conteúdos
+                educativos feitos especialmente para você.
+
+            </p>
+
+
+            <div class="flex
+                        flex-col
+                        sm:flex-row
+                        gap-4
+                        justify-center
+                        md:justify-start">
+
+
+                <button
+                    onclick="scrollToSection('categorias')"
+                    class="px-8
+                           py-4
+                           bg-brandGreen
+                           hover:bg-brandGreen-dark
+                           text-white
+                           rounded-xl
+                           text-lg
+                           font-bold
+                           shadow-lg">
+
+                    Explorar Conteúdos
+
+                    <i class="fa-solid
+                              fa-arrow-right
+                              ml-2">
+                    </i>
+
+                </button>
+
+
+                <button
+                    onclick="readAloudText(
+                        'Vivendo com mais saúde, autonomia e alegria após os 50 anos. Um portal completo com orientações práticas para você.'
+                    )"
+                    class="px-6
+                           py-4
+                           bg-white
+                           text-brandBlue
+                           border-2
+                           border-brandBlue
+                           rounded-xl
+                           text-lg
+                           font-bold
+                           shadow">
+
+                    <i class="fa-solid fa-volume-high mr-2"></i>
+
+                    Ouvir Texto
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- IMAGEM -->
+
+        <div class="relative flex justify-center">
+
+            <div class="w-full
+                        max-w-md
+                        bg-white
+                        p-6
+                        rounded-2xl
+                        shadow-xl
+                        border-4
+                        border-brandGreen-light">
+
+                <div class="w-full
+                            h-64
+                            rounded-xl
+                            mb-4
+                            overflow-hidden
+                            bg-gray-200">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80"
+                        alt="Pessoa praticando atividade física"
+                        class="w-full
+                               h-full
+                               object-cover">
+
                 </div>
-            `,
-            'Exercícios Físicos': `
-                <h4 class="text-xl font-bold text-brandBlue mb-3">Movimento é Vida!</h4>
-                <p class="mb-4">A prática regular de exercícios previne a perda de massa muscular e melhora o equilíbrio, evitando quedas.</p>
-                <ul class="list-disc pl-5 space-y-3 mb-4">
-                    <li><strong>Cardio Leve:</strong> Caminhadas de 30 minutos, hidroginástica ou dança.</li>
-                    <li><strong>Fortalecimento:</strong> Musculação leve, pilates ou exercícios com faixas elásticas duas vezes na semana.</li>
-                    <li><strong>Flexibilidade:</strong> Alongamentos diários ao acordar para manter a mobilidade das articulações.</li>
-                </ul>
-                <div class="bg-red-50 p-4 rounded-lg mt-4 text-red-700">
-                    <i class="fa-solid fa-triangle-exclamation mr-2"></i> Sempre consulte um médico ou cardiologista antes de iniciar uma nova rotina física.
+
+
+                <p class="text-brandBlue
+                          font-bold
+                          text-lg
+                          text-center">
+
+                    "O envelhecimento ativo começa com
+                    pequenas decisões diárias."
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTEÚDOS DINÂMICOS
+     ===================================================== -->
+
+<main id="categorias"
+      class="max-w-7xl
+             mx-auto
+             px-4
+             py-12
+             flex-grow">
+
+
+    <div class="text-center
+                mb-10">
+
+        <h3 class="text-2xl
+                   md:text-4xl
+                   font-bold
+                   text-gray-900">
+
+            Categorias de Orientação
+
+        </h3>
+
+
+        <p class="text-lg
+                  text-gray-600
+                  mt-2">
+
+            Escolha o assunto que deseja aprender
+            ou praticar hoje.
+
+        </p>
+
+    </div>
+
+
+    <!-- AVISO API -->
+
+    <div id="apiWarning"
+         class="api-warning
+                mb-8
+                bg-yellow-50
+                border-2
+                border-yellow-300
+                text-yellow-800
+                p-5
+                rounded-xl">
+
+        <div class="flex
+                    items-start
+                    gap-3">
+
+            <i class="fa-solid
+                      fa-triangle-exclamation
+                      text-yellow-600
+                      text-xl
+                      mt-1">
+            </i>
+
+            <div>
+
+                <strong>
+                    Conteúdos temporariamente indisponíveis.
+                </strong>
+
+                <p class="mt-1 text-sm">
+
+                    Não foi possível conectar ao banco
+                    de conteúdos. Tente atualizar a página
+                    novamente.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FILTROS -->
+
+    <div id="categoryFilters"
+         class="flex
+                flex-wrap
+                justify-center
+                gap-2
+                mb-8">
+    </div>
+
+
+    <!-- GRID -->
+
+    <div id="contentGrid"
+         class="grid
+                grid-cols-1
+                md:grid-cols-2
+                lg:grid-cols-3
+                gap-6">
+
+        <!-- Conteúdo carregado pelo Apps Script -->
+
+    </div>
+
+
+    <!-- SEM RESULTADOS -->
+
+    <div id="emptyResults"
+         class="hidden
+                text-center
+                py-16">
+
+        <i class="fa-solid
+                  fa-book-open
+                  text-5xl
+                  text-gray-300
+                  mb-5">
+        </i>
+
+        <h4 class="text-xl
+                   font-bold
+                   text-gray-700">
+
+            Nenhum conteúdo encontrado.
+
+        </h4>
+
+        <p class="text-gray-500
+                  mt-2">
+
+            Tente outro termo de pesquisa.
+
+        </p>
+
+    </div>
+
+</main>
+
+
+<!-- =====================================================
+     HISTÓRIAS
+     ===================================================== -->
+
+<section id="historias"
+         class="bg-brandBlue-light
+                py-12
+                border-t
+                border-b
+                border-brandBlue/10">
+
+    <div class="max-w-7xl
+                mx-auto
+                px-4">
+
+        <div class="text-center
+                    mb-8">
+
+            <h3 class="text-2xl
+                       md:text-3xl
+                       font-bold">
+
+                Histórias Inspiradoras
+
+            </h3>
+
+            <p class="text-lg
+                      text-gray-700
+                      mt-2">
+
+                Exemplos de pessoas que continuam
+                construindo novos projetos após os 50.
+
+            </p>
+
+        </div>
+
+
+        <div class="grid
+                    md:grid-cols-2
+                    gap-6">
+
+
+            <!-- HISTÓRIA 1 -->
+
+            <div class="bg-white
+                        p-6
+                        rounded-2xl
+                        shadow-md">
+
+                <div class="flex
+                            items-center
+                            gap-4
+                            mb-4">
+
+                    <div class="w-16
+                                h-16
+                                rounded-full
+                                bg-brandBlue
+                                text-white
+                                font-bold
+                                text-2xl
+                                flex
+                                items-center
+                                justify-center">
+
+                        MS
+
+                    </div>
+
+
+                    <div>
+
+                        <h5 class="text-xl
+                                   font-bold">
+
+                            Maria Silva, 62 anos
+
+                        </h5>
+
+                        <p class="text-sm
+                                  text-brandBlue
+                                  font-semibold">
+
+                            Começou a correr aos 58 anos
+
+                        </p>
+
+                    </div>
+
                 </div>
-            `,
-            'Saúde Mental': `
-                <h4 class="text-xl font-bold text-brandYellow-dark mb-3">Cuidando das Emoções e da Memória</h4>
-                <p class="mb-4">A saúde da sua mente é tão importante quanto a saúde do seu corpo físico.</p>
-                <ul class="list-disc pl-5 space-y-3 mb-4">
-                    <li><strong>Estímulo Cognitivo:</strong> Aprenda algo novo (um idioma, pintura), faça palavras-cruzadas ou leia diariamente.</li>
-                    <li><strong>Gestão do Estresse:</strong> Pratique a respiração consciente, meditação ou dedique-se à jardinagem.</li>
-                    <li><strong>Acolhimento:</strong> Reconheça as mudanças naturais da idade com carinho e não hesite em buscar terapia se sentir tristeza profunda ou ansiedade.</li>
-                </ul>
-            `,
-            'Prevenção de Doenças': `
-                <h4 class="text-xl font-bold text-red-600 mb-3">O Cuidado Antecipado</h4>
-                <p class="mb-4">A prevenção é o melhor caminho para garantir uma longevidade com autonomia e sem surpresas.</p>
-                <ul class="list-disc pl-5 space-y-3 mb-4">
-                    <li><strong>Check-up Anual:</strong> Exames de sangue completos, avaliação cardiológica e rastreios específicos (mamografia, próstata, densitometria óssea).</li>
-                    <li><strong>Carteira de Vacinação:</strong> Mantenha em dia vacinas contra a gripe (Influenza), pneumonia e herpes zóster.</li>
-                    <li><strong>Monitoramento:</strong> Se for hipertenso ou diabético, meça a pressão e a glicemia nos períodos recomendados.</li>
-                </ul>
-            `,
-            'Qualidade de Vida': `
-                <h4 class="text-xl font-bold text-purple-600 mb-3">Aproveitando o Melhor da Jornada</h4>
-                <p class="mb-4">Ter qualidade de vida envolve conforto físico, segurança e pequenos prazeres no dia a dia.</p>
-                <ul class="list-disc pl-5 space-y-3 mb-4">
-                    <li><strong>Sono Reparador:</strong> Estabeleça horários regulares para deitar e acordar. Evite telas de celular ou TV 1 hora antes de dormir.</li>
-                    <li><strong>Segurança Doméstica:</strong> Retire tapetes escorregadios, instale barras de apoio nos banheiros e melhore a iluminação da casa.</li>
-                    <li><strong>Lazer sem Culpa:</strong> Reserve um tempo todos os dias para fazer exclusivamente algo que você ama.</li>
-                </ul>
-            `,
-            'Vida Social e Bem-Estar': `
-                <h4 class="text-xl font-bold text-teal-600 mb-3">Conexões que Curam</h4>
-                <p class="mb-4">O isolamento social é um dos maiores fatores de risco para o declínio cognitivo na terceira idade. Conecte-se!</p>
-                <ul class="list-disc pl-5 space-y-3 mb-4">
-                    <li><strong>Círculo Familiar e Amigos:</strong> Mantenha o hábito de ligar, fazer chamadas de vídeo ou marcar cafés semanais.</li>
-                    <li><strong>Grupos de Convivência:</strong> Participe de clubes do livro, grupos de viagens para a 3ª idade, corais ou trabalho voluntário.</li>
-                    <li><strong>Inclusão Digital:</strong> Peça ajuda para aprender a usar as redes sociais com segurança para interagir com pessoas queridas distantes.</li>
-                </ul>
-            `,
-            'Empreendedorismo e Investimentos Financeiros': `
-                <h4 class="text-xl font-bold text-emerald-600 mb-3">Segurança e Novos Projetos</h4>
-                <p class="mb-4">A aposentadoria pode ser a porta de entrada para um hobby lucrativo ou para compartilhar sua vasta experiência.</p>
-                <ul class="list-disc pl-5 space-y-3 mb-4">
-                    <li><strong>Geração de Renda:</strong> Transforme talentos manuais (culinária, costura, marcenaria) ou intelectuais (aulas particulares, consultoria) em renda extra.</li>
-                    <li><strong>Controle de Gastos:</strong> Adapte seu orçamento à nova realidade financeira e fuja de empréstimos consignados abusivos.</li>
-                    <li><strong>Cuidado com Golpes:</strong> Desconfie de mensagens urgentes de familiares pedindo dinheiro no WhatsApp e não clique em links suspeitos.</li>
-                </ul>
-            `
-        };
 
-        // 6. Funções de Abertura/Fechamento do Modal
-        function openCategoryModal(categoryName) {
-            document.getElementById('modalTitle').innerText = categoryName;
-            
-            const contentDiv = document.getElementById('modalContent');
-            if(categoryData[categoryName]) {
-                contentDiv.innerHTML = categoryData[categoryName];
-            } else {
-                contentDiv.innerHTML = `<p>Conteúdo educativo em desenvolvimento para esta categoria.</p>`;
-            }
 
-            document.getElementById('categoryModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden'; // Evita scroll do fundo
+                <p class="text-gray-700
+                          text-lg
+                          italic">
+
+                    "Achei que depois de aposentada não
+                    teria novos desafios. Descobri na
+                    corrida de rua um novo grupo de amigos
+                    e uma disposição que não tinha aos 40!"
+
+                </p>
+
+            </div>
+
+
+            <!-- HISTÓRIA 2 -->
+
+            <div class="bg-white
+                        p-6
+                        rounded-2xl
+                        shadow-md">
+
+                <div class="flex
+                            items-center
+                            gap-4
+                            mb-4">
+
+                    <div class="w-16
+                                h-16
+                                rounded-full
+                                bg-brandGreen
+                                text-white
+                                font-bold
+                                text-2xl
+                                flex
+                                items-center
+                                justify-center">
+
+                        JS
+
+                    </div>
+
+
+                    <div>
+
+                        <h5 class="text-xl
+                                   font-bold">
+
+                            João Santos, 68 anos
+
+                        </h5>
+
+                        <p class="text-sm
+                                  text-brandGreen
+                                  font-semibold">
+
+                            Abriu um pequeno negócio
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <p class="text-gray-700
+                          text-lg
+                          italic">
+
+                    "Transformei um hobby antigo em uma
+                    renda extra. Trabalhar com as mãos
+                    me mantém focado, ativo e muito
+                    orgulhoso da minha trajetória."
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CADASTRO COMPLETO
+     ===================================================== -->
+
+<section id="cadastro-usuario"
+         class="bg-gradient-to-br
+                from-brandBlue-light
+                via-white
+                to-brandGreen-light
+                py-16">
+
+    <div class="max-w-3xl
+                mx-auto
+                px-4">
+
+        <div class="bg-white
+                    rounded-3xl
+                    shadow-2xl
+                    border-2
+                    border-brandBlue/20
+                    p-8
+                    md:p-12">
+
+
+            <div class="text-center
+                        mb-8">
+
+                <div class="w-16
+                            h-16
+                            bg-brandBlue
+                            text-white
+                            rounded-2xl
+                            flex
+                            items-center
+                            justify-center
+                            text-3xl
+                            mx-auto
+                            mb-4">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                </div>
+
+
+                <h3 class="text-2xl
+                           md:text-3xl
+                           font-extrabold">
+
+                    Faça Seu Cadastro no Portal
+
+                </h3>
+
+
+                <p class="text-gray-600
+                          mt-2">
+
+                    Cadastre-se para receber conteúdos
+                    e informações do Projeto de Vida 50+.
+
+                </p>
+
+            </div>
+
+
+            <!-- FORMULÁRIO -->
+
+            <form id="userRegistrationForm"
+                  onsubmit="handleUserRegistration(event)"
+                  class="space-y-5">
+
+
+                <div class="grid
+                            grid-cols-1
+                            md:grid-cols-2
+                            gap-5">
+
+
+                    <!-- NOME -->
+
+                    <div>
+
+                        <label
+                            for="regName"
+                            class="block
+                                   font-bold
+                                   mb-2">
+
+                            Nome Completo *
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="regName"
+                            required
+                            autocomplete="name"
+                            placeholder="Digite seu nome completo"
+                            class="w-full
+                                   px-4
+                                   py-3.5
+                                   rounded-xl
+                                   border-2
+                                   border-gray-300
+                                   focus:border-brandBlue
+                                   focus:outline-none">
+
+                    </div>
+
+
+                    <!-- CONTATO -->
+
+                    <div>
+
+                        <label
+                            for="regContact"
+                            class="block
+                                   font-bold
+                                   mb-2">
+
+                            E-mail ou WhatsApp *
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="regContact"
+                            required
+                            placeholder="seu@email.com ou (92) 99999-9999"
+                            class="w-full
+                                   px-4
+                                   py-3.5
+                                   rounded-xl
+                                   border-2
+                                   border-gray-300
+                                   focus:border-brandBlue
+                                   focus:outline-none">
+
+                    </div>
+
+                </div>
+
+
+                <div class="grid
+                            grid-cols-1
+                            md:grid-cols-2
+                            gap-5">
+
+
+                    <!-- NASCIMENTO -->
+
+                    <div>
+
+                        <label
+                            for="regBirthDate"
+                            class="block
+                                   font-bold
+                                   mb-2">
+
+                            Data de Nascimento
+
+                        </label>
+
+
+                        <input
+                            type="date"
+                            id="regBirthDate"
+                            class="w-full
+                                   px-4
+                                   py-3.5
+                                   rounded-xl
+                                   border-2
+                                   border-gray-300
+                                   focus:border-brandBlue
+                                   focus:outline-none">
+
+                    </div>
+
+
+                    <!-- INTERESSE -->
+
+                    <div>
+
+                        <label
+                            for="regInterest"
+                            class="block
+                                   font-bold
+                                   mb-2">
+
+                            Principal Interesse
+
+                        </label>
+
+
+                        <select
+                            id="regInterest"
+                            class="w-full
+                                   px-4
+                                   py-3.5
+                                   rounded-xl
+                                   border-2
+                                   border-gray-300
+                                   focus:border-brandBlue
+                                   focus:outline-none
+                                   bg-white">
+
+
+                            <option value="Geral">
+                                Geral / Todos os Assuntos
+                            </option>
+
+
+                            <option value="Alimentação Saudável">
+                                Alimentação Saudável
+                            </option>
+
+
+                            <option value="Exercícios Físicos">
+                                Exercícios Físicos
+                            </option>
+
+
+                            <option value="Saúde Mental">
+                                Saúde Mental
+                            </option>
+
+
+                            <option value="Prevenção de Doenças">
+                                Prevenção de Doenças
+                            </option>
+
+
+                            <option value="Qualidade de Vida">
+                                Qualidade de Vida
+                            </option>
+
+
+                            <option value="Vida Social e Bem-Estar">
+                                Vida Social e Bem-Estar
+                            </option>
+
+
+                            <option value="Empreendedorismo e Investimentos Financeiros">
+                                Empreendedorismo e Finanças
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONSENTIMENTO -->
+
+                <div class="flex
+                            items-start
+                            gap-3
+                            pt-2">
+
+                    <input
+                        type="checkbox"
+                        id="regTerms"
+                        required
+                        class="w-5
+                               h-5
+                               mt-1
+                               cursor-pointer">
+
+
+                    <label
+                        for="regTerms"
+                        class="text-sm
+                               text-gray-700
+                               cursor-pointer">
+
+                        Concordo em receber conteúdos
+                        educativos e informativos do
+                        Projeto de Vida 50+.
+
+                        *
+
+                    </label>
+
+                </div>
+
+
+                <!-- BOTÃO -->
+
+                <button
+                    type="submit"
+                    id="regSubmitBtn"
+                    class="w-full
+                           py-4
+                           bg-brandBlue
+                           hover:bg-brandBlue-dark
+                           text-white
+                           font-bold
+                           rounded-xl
+                           text-lg
+                           shadow-lg
+                           flex
+                           items-center
+                           justify-center
+                           gap-2">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    <span>
+
+                        Concluir Meu Cadastro
+
+                    </span>
+
+                </button>
+
+            </form>
+
+
+            <!-- SUCESSO -->
+
+            <div id="regSuccessBox"
+                 class="hidden
+                        text-center
+                        py-8">
+
+                <div class="w-16
+                            h-16
+                            bg-brandGreen
+                            text-white
+                            rounded-full
+                            flex
+                            items-center
+                            justify-center
+                            text-3xl
+                            mx-auto
+                            mb-5">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+
+                <h4 class="text-2xl
+                           font-bold">
+
+                    Cadastro Realizado com Sucesso!
+
+                </h4>
+
+
+                <p class="text-gray-600
+                          text-lg
+                          mt-3">
+
+                    Seus dados foram registrados
+                    com sucesso.
+
+                </p>
+
+
+                <button
+                    onclick="resetRegistrationForm()"
+                    class="mt-6
+                           px-6
+                           py-3
+                           bg-gray-100
+                           hover:bg-gray-200
+                           rounded-xl
+                           font-bold">
+
+                    Fazer Novo Cadastro
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     BOLETIM
+     ===================================================== -->
+
+<section class="bg-brandGreen
+                text-white
+                py-12">
+
+    <div class="max-w-4xl
+                mx-auto
+                px-4
+                text-center">
+
+        <i class="fa-regular
+                  fa-paper-plane
+                  text-4xl
+                  text-brandYellow">
+        </i>
+
+
+        <h3 class="text-2xl
+                   md:text-4xl
+                   font-bold
+                   mt-5">
+
+            Receba dicas práticas
+
+        </h3>
+
+
+        <p class="text-lg
+                  opacity-90
+                  mt-3
+                  mb-6">
+
+            Cadastre-se para receber nossos artigos,
+            conteúdos motivacionais e novidades.
+
+        </p>
+
+
+        <form
+            id="subscribeForm"
+            onsubmit="handleSubscribe(event)"
+            class="grid
+                   grid-cols-1
+                   md:grid-cols-4
+                   gap-3">
+
+
+            <input
+                type="text"
+                id="subscriberName"
+                required
+                placeholder="Seu Nome"
+                class="px-4
+                       py-3.5
+                       rounded-xl
+                       text-gray-800
+                       focus:outline-none">
+
+
+            <input
+                type="text"
+                id="subscriberContact"
+                required
+                placeholder="E-mail ou WhatsApp"
+                class="px-4
+                       py-3.5
+                       rounded-xl
+                       text-gray-800
+                       focus:outline-none">
+
+
+            <select
+                id="subscriberInterest"
+                class="px-4
+                       py-3.5
+                       rounded-xl
+                       text-gray-800
+                       bg-white">
+
+                <option value="Geral">
+                    Assuntos Gerais
+                </option>
+
+                <option value="Alimentação Saudável">
+                    Alimentação Saudável
+                </option>
+
+                <option value="Exercícios Físicos">
+                    Exercícios Físicos
+                </option>
+
+                <option value="Saúde Mental">
+                    Saúde Mental
+                </option>
+
+                <option value="Qualidade de Vida">
+                    Qualidade de Vida
+                </option>
+
+            </select>
+
+
+            <button
+                type="submit"
+                id="submitBtn"
+                class="px-6
+                       py-3.5
+                       bg-brandYellow
+                       hover:bg-brandYellow-dark
+                       text-gray-900
+                       font-bold
+                       rounded-xl">
+
+                Quero Receber
+
+            </button>
+
+        </form>
+
+
+        <p id="subscribeSuccess"
+           class="hidden
+                  mt-5
+                  text-brandYellow-light
+                  font-bold
+                  text-lg">
+
+            <i class="fa-solid fa-circle-check mr-2"></i>
+
+            Cadastro realizado com sucesso!
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FAQ
+     ===================================================== -->
+
+<section id="faq"
+         class="max-w-5xl
+                mx-auto
+                px-4
+                py-12">
+
+    <div class="text-center
+                mb-8">
+
+        <h3 class="text-2xl
+                   md:text-3xl
+                   font-bold">
+
+            Perguntas Frequentes
+
+        </h3>
+
+        <p class="text-gray-600
+                  text-lg
+                  mt-2">
+
+            Respostas rápidas para dúvidas comuns.
+
+        </p>
+
+    </div>
+
+
+    <div class="space-y-4">
+
+
+        <details class="bg-white
+                        p-5
+                        rounded-xl
+                        shadow-sm
+                        border
+                        border-gray-200">
+
+            <summary class="font-bold
+                             text-lg
+                             cursor-pointer">
+
+                Como iniciar uma vida mais saudável após
+                os 50 anos?
+
+            </summary>
+
+            <p class="mt-3
+                      text-gray-700">
+
+                Comece com pequenas mudanças sustentáveis,
+                respeitando suas condições individuais e
+                buscando orientação de profissionais de saúde
+                quando necessário.
+
+            </p>
+
+        </details>
+
+
+        <details class="bg-white
+                        p-5
+                        rounded-xl
+                        shadow-sm
+                        border
+                        border-gray-200">
+
+            <summary class="font-bold
+                             text-lg
+                             cursor-pointer">
+
+                Quais hábitos ajudam no envelhecimento ativo?
+
+            </summary>
+
+            <p class="mt-3
+                      text-gray-700">
+
+                Atividade física adequada, alimentação
+                equilibrada, sono adequado, convivência social
+                e estímulo intelectual podem contribuir para
+                uma vida mais ativa.
+
+            </p>
+
+        </details>
+
+
+        <details class="bg-white
+                        p-5
+                        rounded-xl
+                        shadow-sm
+                        border
+                        border-gray-200">
+
+            <summary class="font-bold
+                             text-lg
+                             cursor-pointer">
+
+                Como ter acesso aos novos conteúdos?
+
+            </summary>
+
+            <p class="mt-3
+                      text-gray-700">
+
+                Os conteúdos publicados e marcados como
+                ativos na base do projeto serão carregados
+                automaticamente nesta página.
+
+            </p>
+
+        </details>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     RODAPÉ
+     ===================================================== -->
+
+<footer id="contato"
+        class="bg-gray-900
+               text-white
+               pt-12
+               pb-6
+               border-t-4
+               border-brandGreen">
+
+    <div class="max-w-7xl
+                mx-auto
+                px-4
+                grid
+                grid-cols-1
+                md:grid-cols-3
+                gap-8
+                mb-8">
+
+
+        <!-- SOBRE -->
+
+        <div>
+
+            <div class="flex
+                        items-center
+                        gap-2
+                        mb-4">
+
+                <i class="fa-solid
+                          fa-heart-pulse
+                          text-brandGreen
+                          text-2xl">
+                </i>
+
+                <span class="text-xl
+                             font-bold">
+
+                    Projeto de Vida 50+
+
+                </span>
+
+            </div>
+
+
+            <p class="text-gray-400">
+
+                Um portal com orientações práticas e
+                confiáveis para ajudar pessoas com mais
+                de 50 anos a viverem com mais saúde,
+                autonomia e qualidade de vida.
+
+            </p>
+
+        </div>
+
+
+        <!-- CONTATO -->
+
+        <div>
+
+            <h4 class="text-lg
+                       font-bold
+                       text-brandYellow
+                       mb-4">
+
+                Canais Oficiais de Contato
+
+            </h4>
+
+
+            <ul class="space-y-3
+                       text-gray-300">
+
+                <li>
+
+                    <i class="fa-brands
+                              fa-whatsapp
+                              text-green-400
+                              mr-2">
+                    </i>
+
+                    WhatsApp: (11) 99999-8888
+
+                </li>
+
+
+                <li>
+
+                    <i class="fa-regular
+                              fa-envelope
+                              text-blue-400
+                              mr-2">
+                    </i>
+
+                    contato@projetodevida50.com.br
+
+                </li>
+
+
+                <li>
+
+                    <i class="fa-brands
+                              fa-instagram
+                              text-pink-400
+                              mr-2">
+                    </i>
+
+                    @projetodevida50plus
+
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- LINKS -->
+
+        <div>
+
+            <h4 class="text-lg
+                       font-bold
+                       text-brandYellow
+                       mb-4">
+
+                Navegação Rápida
+
+            </h4>
+
+
+            <ul class="space-y-2
+                       text-gray-300">
+
+                <li>
+                    <a href="#inicio"
+                       class="hover:underline">
+
+                        Página Inicial
+
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#categorias"
+                       class="hover:underline">
+
+                        Conteúdos
+
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#historias"
+                       class="hover:underline">
+
+                        Histórias Inspiradoras
+
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="#faq"
+                       class="hover:underline">
+
+                        Dúvidas Frequentes
+
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <div class="max-w-7xl
+                mx-auto
+                px-4
+                border-t
+                border-gray-800
+                pt-6
+                text-center
+                text-gray-500
+                text-sm">
+
+        <p>
+
+            © 2026 Projeto de Vida 50+.
+            Todos os direitos reservados.
+
+        </p>
+
+
+        <p class="mt-2
+                  text-xs">
+
+            Conteúdo estritamente educativo e informativo.
+            Sempre consulte profissionais habilitados para
+            orientações individualizadas.
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================================
+     MODAL
+     ===================================================== -->
+
+<div id="categoryModal"
+     class="fixed
+            inset-0
+            bg-black/60
+            backdrop-blur-sm
+            hidden
+            z-50
+            flex
+            items-center
+            justify-center
+            p-4">
+
+    <div class="bg-white
+                rounded-2xl
+                max-w-3xl
+                w-full
+                p-6
+                md:p-8
+                shadow-2xl
+                relative
+                max-h-[90vh]
+                overflow-y-auto">
+
+
+        <button
+            onclick="closeCategoryModal()"
+            class="absolute
+                   top-4
+                   right-4
+                   w-10
+                   h-10
+                   bg-gray-100
+                   hover:bg-gray-200
+                   rounded-full
+                   flex
+                   items-center
+                   justify-center
+                   text-gray-700
+                   text-xl">
+
+            ✕
+
+        </button>
+
+
+        <div class="flex
+                    items-center
+                    gap-3
+                    mb-6
+                    border-b
+                    pb-4">
+
+            <i class="fa-solid
+                      fa-book-open
+                      text-3xl
+                      text-brandGreen">
+            </i>
+
+
+            <h3 id="modalTitle"
+                class="text-2xl
+                       font-bold">
+
+                Conteúdo
+
+            </h3>
+
+        </div>
+
+
+        <div id="modalContent"
+             class="space-y-4
+                    text-gray-700
+                    text-lg
+                    leading-relaxed">
+
+        </div>
+
+
+        <div class="mt-8
+                    pt-4
+                    border-t
+                    border-gray-200
+                    flex
+                    justify-between
+                    items-center
+                    gap-3">
+
+            <button
+                id="modalReadButton"
+                onclick="readCurrentModal()"
+                class="px-5
+                       py-2.5
+                       bg-brandBlue
+                       text-white
+                       font-bold
+                       rounded-xl">
+
+                <i class="fa-solid fa-volume-high mr-2"></i>
+
+                Ouvir
+
+            </button>
+
+
+            <button
+                onclick="closeCategoryModal()"
+                class="px-6
+                       py-2.5
+                       bg-brandGreen
+                       text-white
+                       font-bold
+                       rounded-xl">
+
+                Fechar
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+     ===================================================== -->
+
+<script>
+
+/* ======================================================
+   ESTADO DA APLICAÇÃO
+   ====================================================== */
+
+let currentFontSize = 100;
+
+let allContents = [];
+
+let currentFilteredContents = [];
+
+let currentCategory = '';
+
+let currentModalText = '';
+
+
+/* ======================================================
+   INICIALIZAÇÃO
+   ====================================================== */
+
+document.addEventListener(
+    'DOMContentLoaded',
+    function() {
+
+        iniciarAplicacao();
+
+    }
+);
+
+
+async function iniciarAplicacao() {
+
+    configurarBusca();
+
+    configurarModal();
+
+    await carregarConteudos();
+
+}
+
+
+/* ======================================================
+   VERIFICAÇÃO DA URL
+   ====================================================== */
+
+function apiConfigurada() {
+
+    return (
+        SCRIPT_URL &&
+        SCRIPT_URL.trim() !== '' &&
+        SCRIPT_URL !==
+            'COLOQUE_A_URL_DO_SEU_WEBAPP_AQUI'
+    );
+
+}
+
+
+/* ======================================================
+   CARREGAR CONTEÚDOS
+   ====================================================== */
+
+async function carregarConteudos() {
+
+    const loading =
+        document.getElementById(
+            'loadingOverlay'
+        );
+
+
+    try {
+
+        if (!apiConfigurada()) {
+
+            throw new Error(
+                'A URL do Apps Script ainda não foi configurada.'
+            );
+
         }
 
-        function closeCategoryModal() {
-            document.getElementById('categoryModal').classList.add('hidden');
-            document.body.style.overflow = 'auto'; // Restaura scroll do fundo
-        }
 
-        // Fechar modal ao clicar na área externa (backdrop)
-        document.getElementById('categoryModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeCategoryModal();
-            }
-        });
-
-        // Fechar modal ao apertar a tecla "Esc"
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && !document.getElementById('categoryModal').classList.contains('hidden')) {
-                closeCategoryModal();
-            }
-        });
-
-        // 7. Integração com o Google Apps Script (Backend)
-        // Substitua ESTA_URL pela URL gerada ao fazer o Deploy como Aplicativo da Web no Apps Script
-        const SCRIPT_URL = 'COLOQUE_A_URL_DO_SEU_WEBAPP_AQUI';
-
-        // Buscar dados da planilha ao carregar a página
-        async function fetchContents() {
-            try {
-                // Interrompe se a URL não foi configurada
-                if(!SCRIPT_URL || SCRIPT_URL === 'COLOQUE_A_URL_DO_SEU_WEBAPP_AQUI') return; 
-                
-                const response = await fetch(SCRIPT_URL);
-                const result = await response.json();
-                
-                if (result.status === 'success' && result.data) {
-                    // Preenche os conteúdos com os dados vindos da planilha
-                    // A planilha deve ter colunas com cabeçalhos como "Categoria" e "Conteudo"
-                    const newCategoryData = {};
-                    
-                    result.data.forEach(row => {
-                        // Busca a categoria e o conteúdo ignorando letras maiúsculas/minúsculas caso haja diferença
-                        const categoria = row['Categoria'] || row['categoria'];
-                        const conteudo = row['Conteúdo'] || row['Conteudo'] || row['conteudo'];
-                        
-                        if (categoria && conteudo) {
-                            newCategoryData[categoria] = conteudo;
-                        }
-                    });
-                    
-                    // Se encontrou dados válidos, mescla com os dados padrão
-                    if (Object.keys(newCategoryData).length > 0) {
-                        // Isso vai sobrescrever as categorias padrões pelas da planilha (caso tenham o mesmo nome)
-                        Object.assign(categoryData, newCategoryData);
-                    }
+        const response =
+            await fetch(
+                SCRIPT_URL,
+                {
+                    method: 'GET',
+                    cache: 'no-store'
                 }
-            } catch (error) {
-                console.error("Aviso: Não foi possível buscar conteúdos do Google Sheets:", error);
-            }
+            );
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                'Servidor retornou HTTP ' +
+                response.status
+            );
+
         }
 
-        // Executa a busca assim que o HTML da página terminar de carregar
-        window.addEventListener('DOMContentLoaded', fetchContents);
 
-        // 8. Função para processar o Cadastro Completo de Usuário
-        async function handleUserRegistration(event) {
-            event.preventDefault();
-            
-            const form = document.getElementById('userRegistrationForm');
-            const successBox = document.getElementById('regSuccessBox');
-            const submitBtn = document.getElementById('regSubmitBtn');
-            
-            const nome = document.getElementById('regName').value;
-            const contato = document.getElementById('regContact').value;
-            const dataNascimento = document.getElementById('regBirthDate').value;
-            const interesses = document.getElementById('regInterest').value;
-            
-            const originalText = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Salvando cadastro...';
-            submitBtn.disabled = true;
+        const result =
+            await response.json();
 
-            try {
-                // Envia dados para o Google Apps Script (se configurado) ou simula com sucesso
-                if (SCRIPT_URL && SCRIPT_URL !== 'COLOQUE_A_URL_DO_SEU_WEBAPP_AQUI') {
-                    await fetch(SCRIPT_URL, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            nome: nome,
-                            contato: contato,
-                            data_nascimento: dataNascimento,
-                            interesses: interesses
-                        })
-                    });
-                } else {
-                    // Simulação de latência de rede se a planilha não estiver conectada
-                    await new Promise(resolve => setTimeout(resolve, 800));
+
+        if (
+            result.status !== 'success'
+        ) {
+
+            throw new Error(
+                result.message ||
+                'A API retornou um erro.'
+            );
+
+        }
+
+
+        allContents =
+            Array.isArray(result.data)
+                ? result.data
+                : [];
+
+
+        currentFilteredContents =
+            [...allContents];
+
+
+        montarFiltros();
+
+        renderizarConteudos(
+            currentFilteredContents
+        );
+
+
+        esconderAvisoAPI();
+
+
+    } catch (error) {
+
+        console.error(
+            'Erro ao carregar conteúdos:',
+            error
+        );
+
+
+        mostrarAvisoAPI(
+            error.message
+        );
+
+
+        /*
+         * Mantém a página funcional,
+         * mesmo sem conexão com o banco.
+         */
+        renderizarMensagemSemConteudo();
+
+    } finally {
+
+        setTimeout(
+            function() {
+
+                loading.classList.add(
+                    'hidden'
+                );
+
+            },
+            300
+        );
+
+    }
+
+}
+
+
+/* ======================================================
+   MONTAR FILTROS
+   ====================================================== */
+
+function montarFiltros() {
+
+    const container =
+        document.getElementById(
+            'categoryFilters'
+        );
+
+
+    container.innerHTML = '';
+
+
+    if (
+        !allContents ||
+        allContents.length === 0
+    ) {
+
+        return;
+
+    }
+
+
+    const categorias =
+        [
+            ...new Set(
+                allContents
+                    .map(
+                        obterCategoria
+                    )
+                    .filter(Boolean)
+            )
+        ];
+
+
+    if (
+        categorias.length === 0
+    ) {
+
+        return;
+
+    }
+
+
+    criarBotaoFiltro(
+        container,
+        'Todos',
+        ''
+    );
+
+
+    categorias.forEach(
+        function(categoria) {
+
+            criarBotaoFiltro(
+                container,
+                categoria,
+                categoria
+            );
+
+        }
+    );
+
+}
+
+
+function criarBotaoFiltro(
+    container,
+    texto,
+    categoria
+) {
+
+    const button =
+        document.createElement(
+            'button'
+        );
+
+
+    button.type = 'button';
+
+    button.textContent = texto;
+
+    button.dataset.category =
+        categoria;
+
+
+    button.className =
+        'px-4 py-2 rounded-full border-2 border-brandGreen ' +
+        'text-brandGreen font-bold hover:bg-brandGreen ' +
+        'hover:text-white transition';
+
+
+    if (
+        categoria === currentCategory
+    ) {
+
+        button.classList.add(
+            'bg-brandGreen',
+            'text-white'
+        );
+
+    }
+
+
+    button.addEventListener(
+        'click',
+        function() {
+
+            currentCategory =
+                categoria;
+
+            atualizarFiltroVisual();
+
+            aplicarFiltros();
+
+        }
+    );
+
+
+    container.appendChild(
+        button
+    );
+
+}
+
+
+function atualizarFiltroVisual() {
+
+    document
+        .querySelectorAll(
+            '#categoryFilters button'
+        )
+        .forEach(
+            function(button) {
+
+                const ativo =
+                    button.dataset.category ===
+                    currentCategory;
+
+
+                button.classList.toggle(
+                    'bg-brandGreen',
+                    ativo
+                );
+
+
+                button.classList.toggle(
+                    'text-white',
+                    ativo
+                );
+
+            }
+        );
+
+}
+
+
+/* ======================================================
+   FILTRO + PESQUISA
+   ====================================================== */
+
+function configurarBusca() {
+
+    const input =
+        document.getElementById(
+            'searchInput'
+        );
+
+
+    input.addEventListener(
+        'input',
+        aplicarFiltros
+    );
+
+}
+
+
+function aplicarFiltros() {
+
+    const input =
+        document.getElementById(
+            'searchInput'
+        );
+
+
+    const termo =
+        normalizarTextoFront(
+            input.value
+        );
+
+
+    currentFilteredContents =
+        allContents.filter(
+            function(item) {
+
+                const categoria =
+                    obterCategoria(item);
+
+
+                const titulo =
+                    obterTitulo(item);
+
+
+                const conteudo =
+                    obterConteudo(item);
+
+
+                const resumo =
+                    obterResumo(item);
+
+
+                const categoriaOk =
+                    !currentCategory ||
+                    normalizarTextoFront(
+                        categoria
+                    ) ===
+                    normalizarTextoFront(
+                        currentCategory
+                    );
+
+
+                if (!categoriaOk) {
+
+                    return false;
+
                 }
 
-                form.style.display = 'none';
-                successBox.classList.remove('hidden');
 
-            } catch (error) {
-                console.error("Erro no cadastro:", error);
-                alert("Ocorreu um erro ao enviar seus dados. Por favor, tente novamente.");
-                submitBtn.innerHTML = originalText;
-                submitBtn.disabled = false;
+                if (!termo) {
+
+                    return true;
+
+                }
+
+
+                const textoCompleto =
+                    normalizarTextoFront(
+                        [
+                            categoria,
+                            titulo,
+                            resumo,
+                            conteudo
+                        ].join(' ')
+                    );
+
+
+                return textoCompleto.includes(
+                    termo
+                );
+
             }
+        );
+
+
+    renderizarConteudos(
+        currentFilteredContents
+    );
+
+}
+
+
+/* ======================================================
+   RENDERIZAR CONTEÚDOS
+   ====================================================== */
+
+function renderizarConteudos(
+    conteudos
+) {
+
+    const grid =
+        document.getElementById(
+            'contentGrid'
+        );
+
+
+    const empty =
+        document.getElementById(
+            'emptyResults'
+        );
+
+
+    grid.innerHTML = '';
+
+
+    if (
+        !conteudos ||
+        conteudos.length === 0
+    ) {
+
+        empty.classList.remove(
+            'hidden'
+        );
+
+        return;
+
+    }
+
+
+    empty.classList.add(
+        'hidden'
+    );
+
+
+    conteudos.forEach(
+        function(item, index) {
+
+            grid.appendChild(
+                criarCardConteudo(
+                    item,
+                    index
+                )
+            );
+
+        }
+    );
+
+}
+
+
+/* ======================================================
+   CARD
+   ====================================================== */
+
+function criarCardConteudo(
+    item,
+    index
+) {
+
+    const card =
+        document.createElement(
+            'article'
+        );
+
+
+    card.className =
+        'dynamic-content-card bg-white rounded-2xl p-6 ' +
+        'shadow-md border-2 border-gray-100 hover:border-brandGreen ' +
+        'transition hover:shadow-lg flex flex-col justify-between';
+
+
+    const categoria =
+        obterCategoria(item) ||
+        'Conteúdo';
+
+
+    const titulo =
+        obterTitulo(item) ||
+        categoria ||
+        'Conteúdo educativo';
+
+
+    const conteudo =
+        obterConteudo(item) ||
+        'Conteúdo educativo disponível em breve.';
+
+
+    const resumo =
+        obterResumo(item) ||
+        gerarResumo(conteudo);
+
+
+    const imagem =
+        obterImagem(item);
+
+
+    let imagemHTML = '';
+
+
+    if (imagem) {
+
+        imagemHTML = `
+            <img
+                src="${escapeAttribute(imagem)}"
+                alt="${escapeAttribute(titulo)}"
+                class="content-image mb-5"
+                loading="lazy"
+                onerror="this.style.display='none';"
+            >
+        `;
+
+    }
+
+
+    card.innerHTML = `
+
+        ${imagemHTML}
+
+        <div>
+
+            <span
+                class="inline-block
+                       bg-brandGreen-light
+                       text-brandGreen-dark
+                       px-3
+                       py-1
+                       rounded-full
+                       text-sm
+                       font-bold
+                       mb-3">
+
+                ${escapeHTML(categoria)}
+
+            </span>
+
+
+            <h4
+                class="text-xl
+                       font-bold
+                       text-gray-900
+                       mb-3">
+
+                ${escapeHTML(titulo)}
+
+            </h4>
+
+
+            <p
+                class="text-gray-600
+                       mb-5">
+
+                ${escapeHTML(resumo)}
+
+            </p>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="w-full
+                   py-3
+                   bg-brandGreen-light
+                   text-brandGreen-dark
+                   font-bold
+                   rounded-xl
+                   hover:bg-brandGreen
+                   hover:text-white">
+
+            Ver Conteúdo
+
+            <i class="fa-solid
+                      fa-chevron-right
+                      ml-1">
+            </i>
+
+        </button>
+
+    `;
+
+
+    const button =
+        card.querySelector(
+            'button'
+        );
+
+
+    button.addEventListener(
+        'click',
+        function() {
+
+            abrirConteudo(
+                item
+            );
+
+        }
+    );
+
+
+    return card;
+
+}
+
+
+/* ======================================================
+   ABRIR CONTEÚDO
+   ====================================================== */
+
+function abrirConteudo(item) {
+
+    const categoria =
+        obterCategoria(item) ||
+        'Conteúdo';
+
+
+    const titulo =
+        obterTitulo(item) ||
+        categoria;
+
+
+    const conteudo =
+        obterConteudo(item);
+
+
+    document.getElementById(
+        'modalTitle'
+    ).textContent =
+        titulo;
+
+
+    const content =
+        document.getElementById(
+            'modalContent'
+        );
+
+
+    /*
+     * O conteúdo vindo da planilha pode
+     * conter HTML.
+     *
+     * Por isso renderizamos aqui.
+     */
+    content.innerHTML =
+        `
+        <div class="mb-4">
+
+            <span
+                class="inline-block
+                       bg-brandGreen-light
+                       text-brandGreen-dark
+                       px-3
+                       py-1
+                       rounded-full
+                       text-sm
+                       font-bold">
+
+                ${escapeHTML(categoria)}
+
+            </span>
+
+        </div>
+
+        <div class="prose
+                    prose-lg
+                    max-w-none">
+
+            ${conteudo || '<p>Conteúdo não informado.</p>'}
+
+        </div>
+        `;
+
+
+    currentModalText =
+        converterHTMLParaTexto(
+            conteudo
+        );
+
+
+    document.getElementById(
+        'categoryModal'
+    ).classList.remove(
+        'hidden'
+    );
+
+
+    document.body.style.overflow =
+        'hidden';
+
+}
+
+
+/* ======================================================
+   MODAL
+   ====================================================== */
+
+function configurarModal() {
+
+    const modal =
+        document.getElementById(
+            'categoryModal'
+        );
+
+
+    modal.addEventListener(
+        'click',
+        function(event) {
+
+            if (
+                event.target === modal
+            ) {
+
+                closeCategoryModal();
+
+            }
+
+        }
+    );
+
+
+    document.addEventListener(
+        'keydown',
+        function(event) {
+
+            if (
+                event.key === 'Escape'
+            ) {
+
+                if (
+                    !modal.classList.contains(
+                        'hidden'
+                    )
+                ) {
+
+                    closeCategoryModal();
+
+                }
+
+            }
+
+        }
+    );
+
+}
+
+
+function closeCategoryModal() {
+
+    document.getElementById(
+        'categoryModal'
+    ).classList.add(
+        'hidden'
+    );
+
+
+    document.body.style.overflow =
+        'auto';
+
+}
+
+
+function readCurrentModal() {
+
+    if (
+        currentModalText
+    ) {
+
+        readAloudText(
+            currentModalText
+        );
+
+    }
+
+}
+
+
+/* ======================================================
+   CADASTRO COMPLETO
+   ====================================================== */
+
+async function handleUserRegistration(
+    event
+) {
+
+    event.preventDefault();
+
+
+    if (!apiConfigurada()) {
+
+        mostrarToast(
+            'A conexão com o sistema ainda não foi configurada.',
+            'error'
+        );
+
+        return;
+
+    }
+
+
+    const form =
+        document.getElementById(
+            'userRegistrationForm'
+        );
+
+
+    const button =
+        document.getElementById(
+            'regSubmitBtn'
+        );
+
+
+    const successBox =
+        document.getElementById(
+            'regSuccessBox'
+        );
+
+
+    const nome =
+        document.getElementById(
+            'regName'
+        ).value.trim();
+
+
+    const contato =
+        document.getElementById(
+            'regContact'
+        ).value.trim();
+
+
+    const dataNascimento =
+        document.getElementById(
+            'regBirthDate'
+        ).value;
+
+
+    const interesses =
+        document.getElementById(
+            'regInterest'
+        ).value;
+
+
+    const aceitaComunic =
+        document.getElementById(
+            'regTerms'
+        ).checked;
+
+
+    const textoOriginal =
+        button.innerHTML;
+
+
+    button.disabled = true;
+
+    button.innerHTML =
+        `
+        <i class="fa-solid
+                  fa-spinner
+                  fa-spin">
+        </i>
+
+        Salvando cadastro...
+        `;
+
+
+    try {
+
+        const resultado =
+            await enviarCadastro({
+
+                acao:
+                    'cadastrar_usuario',
+
+                nome:
+                    nome,
+
+                contato:
+                    contato,
+
+                data_nascimento:
+                    dataNascimento,
+
+                interesses:
+                    interesses,
+
+                aceita_comunic:
+                    aceitaComunic
+
+            });
+
+
+        /*
+         * Aqui só consideramos sucesso real
+         * se a API retornar confirmação.
+         */
+        if (
+            resultado &&
+            resultado.status ===
+            'success'
+        ) {
+
+            form.classList.add(
+                'hidden'
+            );
+
+
+            successBox.classList.remove(
+                'hidden'
+            );
+
+
+            mostrarToast(
+                'Cadastro realizado com sucesso!',
+                'success'
+            );
+
+        } else {
+
+            throw new Error(
+                resultado &&
+                resultado.message
+                    ? resultado.message
+                    : 'Não foi possível concluir o cadastro.'
+            );
+
         }
 
-        function resetRegistrationForm() {
-            document.getElementById('userRegistrationForm').reset();
-            document.getElementById('userRegistrationForm').style.display = 'block';
-            document.getElementById('regSuccessBox').classList.add('hidden');
-            const submitBtn = document.getElementById('regSubmitBtn');
-            submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> <span>Concluir Meu Cadastro</span>';
-            submitBtn.disabled = false;
-        }
 
-        async function handleSubscribe(event) {
-            event.preventDefault(); // Impede o recarregamento da página
-            
-            const form = document.getElementById('subscribeForm');
-            const successMsg = document.getElementById('subscribeSuccess');
-            const submitBtn = document.getElementById('submitBtn');
-            
-            const nome = document.getElementById('subscriberName').value;
-            const contato = document.getElementById('subscriberContact').value;
-            const interesses = document.getElementById('subscriberInterest').value || "Geral"; // Pega o interesse do select
+    } catch (error) {
 
-            // Feedback visual de carregamento
-            const originalBtnText = submitBtn.innerText;
-            submitBtn.innerText = "Enviando...";
-            submitBtn.disabled = true;
-            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        console.error(
+            'Erro no cadastro:',
+            error
+        );
 
-            try {
-                // Preparar os dados de acordo com as variáveis que seu Apps Script espera
-                const data = {
-                    nome: nome,
-                    contato: contato,
-                    interesses: interesses
-                };
 
-                // Fazer a requisição POST para o Google Apps Script
-                const response = await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors', // Fundamental para enviar dados para o Apps Script sem erro de CORS
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(data)
-                });
+        /*
+         * Importante:
+         * em caso de CORS/no-cors,
+         * o navegador pode não conseguir
+         * ler a resposta do Apps Script.
+         */
+        mostrarToast(
+            error.message ||
+            'Erro ao enviar cadastro.',
+            'error'
+        );
 
-                // Como usamos no-cors, a resposta será "opaca", assumimos sucesso se não houver erro de rede
-                form.style.display = 'none';
-                successMsg.classList.remove('hidden');
-                
-                // Voltar ao estado normal após alguns segundos
-                setTimeout(() => {
+
+        button.disabled = false;
+
+        button.innerHTML =
+            textoOriginal;
+
+    }
+
+}
+
+
+/* ======================================================
+   ENVIO DE CADASTRO
+   ====================================================== */
+
+async function enviarCadastro(
+    dados
+) {
+
+    const response =
+        await fetch(
+            SCRIPT_URL,
+            {
+                method: 'POST',
+
+                headers: {
+                    'Content-Type':
+                        'text/plain;charset=utf-8'
+                },
+
+                body:
+                    JSON.stringify(
+                        dados
+                    )
+            }
+        );
+
+
+    if (!response.ok) {
+
+        throw new Error(
+            'Erro HTTP ' +
+            response.status
+        );
+
+    }
+
+
+    return await response.json();
+
+}
+
+
+/* ======================================================
+   RESET DO CADASTRO
+   ====================================================== */
+
+function resetRegistrationForm() {
+
+    const form =
+        document.getElementById(
+            'userRegistrationForm'
+        );
+
+
+    const success =
+        document.getElementById(
+            'regSuccessBox'
+        );
+
+
+    form.reset();
+
+
+    form.classList.remove(
+        'hidden'
+    );
+
+
+    success.classList.add(
+        'hidden'
+    );
+
+
+    const button =
+        document.getElementById(
+            'regSubmitBtn'
+        );
+
+
+    button.disabled =
+        false;
+
+
+    button.innerHTML =
+        `
+        <i class="fa-solid fa-check"></i>
+
+        <span>
+            Concluir Meu Cadastro
+        </span>
+        `;
+
+}
+
+
+/* ======================================================
+   BOLETIM / ASSINATURA
+   ====================================================== */
+
+async function handleSubscribe(
+    event
+) {
+
+    event.preventDefault();
+
+
+    if (!apiConfigurada()) {
+
+        mostrarToast(
+            'A conexão com o sistema ainda não foi configurada.',
+            'error'
+        );
+
+        return;
+
+    }
+
+
+    const form =
+        document.getElementById(
+            'subscribeForm'
+        );
+
+
+    const button =
+        document.getElementById(
+            'submitBtn'
+        );
+
+
+    const success =
+        document.getElementById(
+            'subscribeSuccess'
+        );
+
+
+    const nome =
+        document.getElementById(
+            'subscriberName'
+        ).value.trim();
+
+
+    const contato =
+        document.getElementById(
+            'subscriberContact'
+        ).value.trim();
+
+
+    const interesses =
+        document.getElementById(
+            'subscriberInterest'
+        ).value ||
+        'Geral';
+
+
+    const original =
+        button.innerText;
+
+
+    button.disabled =
+        true;
+
+
+    button.innerText =
+        'Enviando...';
+
+
+    try {
+
+        const resultado =
+            await enviarCadastro({
+
+                acao:
+                    'cadastrar_usuario',
+
+                nome:
+                    nome,
+
+                contato:
+                    contato,
+
+                data_nascimento:
+                    '',
+
+                interesses:
+                    interesses,
+
+                aceita_comunic:
+                    true
+
+            });
+
+
+        if (
+            resultado &&
+            resultado.status ===
+            'success'
+        ) {
+
+            form.classList.add(
+                'hidden'
+            );
+
+
+            success.classList.remove(
+                'hidden'
+            );
+
+
+            mostrarToast(
+                'Cadastro realizado com sucesso!',
+                'success'
+            );
+
+
+            setTimeout(
+                function() {
+
                     form.reset();
-                    form.style.display = 'flex';
-                    successMsg.classList.add('hidden');
-                    submitBtn.innerText = originalBtnText;
-                    submitBtn.disabled = false;
-                    submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-                }, 6000);
 
-            } catch (error) {
-                console.error("Erro ao cadastrar:", error);
-                alert("Houve um erro de rede ao enviar seu cadastro. Por favor, tente novamente.");
-                
-                // Restaurar botão em caso de erro
-                submitBtn.innerText = originalBtnText;
-                submitBtn.disabled = false;
-                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-            }
+                    form.classList.remove(
+                        'hidden'
+                    );
+
+                    success.classList.add(
+                        'hidden'
+                    );
+
+                    button.disabled =
+                        false;
+
+                    button.innerText =
+                        original;
+
+                },
+                5000
+            );
+
+
+        } else {
+
+            throw new Error(
+                resultado &&
+                resultado.message
+                    ? resultado.message
+                    : 'Não foi possível realizar o cadastro.'
+            );
+
         }
 
-    </script>
+
+    } catch (error) {
+
+        console.error(
+            'Erro no boletim:',
+            error
+        );
+
+
+        mostrarToast(
+            error.message ||
+            'Erro ao realizar cadastro.',
+            'error'
+        );
+
+
+        button.disabled =
+            false;
+
+
+        button.innerText =
+            original;
+
+    }
+
+}
+
+
+/* ======================================================
+   ACESSIBILIDADE
+   ====================================================== */
+
+function changeFontSize(
+    direction
+) {
+
+    currentFontSize +=
+        direction * 10;
+
+
+    if (
+        currentFontSize < 80
+    ) {
+
+        currentFontSize =
+            80;
+
+    }
+
+
+    if (
+        currentFontSize > 150
+    ) {
+
+        currentFontSize =
+            150;
+
+    }
+
+
+    document.body.style.fontSize =
+        currentFontSize + '%';
+
+}
+
+
+function resetFontSize() {
+
+    currentFontSize =
+        100;
+
+
+    document.body.style.fontSize =
+        '100%';
+
+}
+
+
+function toggleHighContrast() {
+
+    document.body.classList.toggle(
+        'high-contrast'
+    );
+
+}
+
+
+/* ======================================================
+   LEITOR DE TEXTO
+   ====================================================== */
+
+function readAloudText(
+    text
+) {
+
+    if (
+        'speechSynthesis' in window
+    ) {
+
+        window.speechSynthesis.cancel();
+
+
+        const utterance =
+            new SpeechSynthesisUtterance(
+                text
+            );
+
+
+        utterance.lang =
+            'pt-BR';
+
+
+        utterance.rate =
+            0.9;
+
+
+        window.speechSynthesis.speak(
+            utterance
+        );
+
+    } else {
+
+        mostrarToast(
+            'A leitura em voz alta não é suportada neste navegador.',
+            'error'
+        );
+
+    }
+
+}
+
+
+/* ======================================================
+   NAVEGAÇÃO
+   ====================================================== */
+
+function scrollToSection(
+    id
+) {
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if (element) {
+
+        element.scrollIntoView({
+            behavior:
+                'smooth'
+        });
+
+    }
+
+}
+
+
+/* ======================================================
+   UTILITÁRIOS DOS CAMPOS DA API
+   ====================================================== */
+
+function obterCategoria(
+    item
+) {
+
+    return primeiroValor(
+        item,
+        [
+            'categoria_api',
+            'Categoria',
+            'categoria',
+            'Categorias',
+            'Tema',
+            'tema',
+            'Área',
+            'area'
+        ]
+    );
+
+}
+
+
+function obterTitulo(
+    item
+) {
+
+    return primeiroValor(
+        item,
+        [
+            'titulo_api',
+            'Título',
+            'titulo',
+            'Titulo',
+            'nome',
+            'Nome'
+        ]
+    );
+
+}
+
+
+function obterConteudo(
+    item
+) {
+
+    return primeiroValor(
+        item,
+        [
+            'conteudo_api',
+            'Conteúdo',
+            'Conteudo',
+            'conteudo',
+            'texto',
+            'Texto',
+            'corpo',
+            'Corpo'
+        ]
+    );
+
+}
+
+
+function obterResumo(
+    item
+) {
+
+    return primeiroValor(
+        item,
+        [
+            'resumo_api',
+            'Resumo',
+            'resumo',
+            'Descrição',
+            'descricao',
+            'descrição curta'
+        ]
+    );
+
+}
+
+
+function obterImagem(
+    item
+) {
+
+    return primeiroValor(
+        item,
+        [
+            'imagem_api',
+            'Imagem',
+            'imagem',
+            'Imagem URL',
+            'imagem_url',
+            'imagemUrl',
+            'foto',
+            'Foto'
+        ]
+    );
+
+}
+
+
+function primeiroValor(
+    objeto,
+    chaves
+) {
+
+    for (
+        let i = 0;
+        i < chaves.length;
+        i++
+    ) {
+
+        const chave =
+            chaves[i];
+
+
+        if (
+            objeto &&
+            Object.prototype.hasOwnProperty
+                .call(
+                    objeto,
+                    chave
+                )
+        ) {
+
+            const valor =
+                objeto[chave];
+
+
+            if (
+                valor !== null &&
+                valor !== undefined &&
+                String(valor).trim() !== ''
+            ) {
+
+                return String(valor);
+
+            }
+
+        }
+
+    }
+
+
+    return '';
+
+}
+
+
+/* ======================================================
+   RESUMO
+   ====================================================== */
+
+function gerarResumo(
+    texto
+) {
+
+    const limpo =
+        converterHTMLParaTexto(
+            texto
+        );
+
+
+    if (
+        limpo.length <= 180
+    ) {
+
+        return limpo;
+
+    }
+
+
+    return (
+        limpo.substring(
+            0,
+            180
+        ) +
+        '...'
+    );
+
+}
+
+
+/* ======================================================
+   HTML → TEXTO
+   ====================================================== */
+
+function converterHTMLParaTexto(
+    html
+) {
+
+    if (!html) {
+
+        return '';
+
+    }
+
+
+    const div =
+        document.createElement(
+            'div'
+        );
+
+
+    div.innerHTML =
+        html;
+
+
+    return (
+        div.textContent ||
+        div.innerText ||
+        ''
+    ).trim();
+
+}
+
+
+/* ======================================================
+   NORMALIZAÇÃO
+   ====================================================== */
+
+function normalizarTextoFront(
+    valor
+) {
+
+    return String(
+        valor || ''
+    )
+        .trim()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(
+            /[\u0300-\u036f]/g,
+            ''
+        );
+
+}
+
+
+/* ======================================================
+   ESCAPE DE HTML
+   ====================================================== */
+
+function escapeHTML(
+    valor
+) {
+
+    return String(
+        valor || ''
+    )
+        .replace(
+            /&/g,
+            '&amp;'
+        )
+        .replace(
+            /</g,
+            '&lt;'
+        )
+        .replace(
+            />/g,
+            '&gt;'
+        )
+        .replace(
+            /"/g,
+            '&quot;'
+        )
+        .replace(
+            /'/g,
+            '&#039;'
+        );
+
+}
+
+
+/* ======================================================
+   ESCAPE DE ATRIBUTO
+   ====================================================== */
+
+function escapeAttribute(
+    valor
+) {
+
+    return escapeHTML(
+        valor
+    );
+
+}
+
+
+/* ======================================================
+   AVISOS
+   ====================================================== */
+
+function mostrarAvisoAPI(
+    mensagem
+) {
+
+    const aviso =
+        document.getElementById(
+            'apiWarning'
+        );
+
+
+    aviso.classList.add(
+        'show'
+    );
+
+
+    console.warn(
+        'API:',
+        mensagem
+    );
+
+}
+
+
+function esconderAvisoAPI() {
+
+    const aviso =
+        document.getElementById(
+            'apiWarning'
+        );
+
+
+    aviso.classList.remove(
+        'show'
+    );
+
+}
+
+
+function renderizarMensagemSemConteudo() {
+
+    const grid =
+        document.getElementById(
+            'contentGrid'
+        );
+
+
+    grid.innerHTML =
+        `
+        <div class="col-span-full
+                    text-center
+                    py-12">
+
+            <i class="fa-solid
+                      fa-cloud-arrow-down
+                      text-5xl
+                      text-gray-300
+                      mb-5">
+            </i>
+
+            <h4 class="text-xl
+                       font-bold
+                       text-gray-700">
+
+                Não foi possível carregar
+                os conteúdos.
+
+            </h4>
+
+            <p class="text-gray-500
+                      mt-2">
+
+                Verifique a conexão com o sistema
+                e tente novamente.
+
+            </p>
+
+            <button
+                onclick="carregarConteudos()"
+                class="mt-5
+                       px-6
+                       py-3
+                       bg-brandGreen
+                       text-white
+                       rounded-xl
+                       font-bold">
+
+                <i class="fa-solid fa-rotate mr-2"></i>
+
+                Tentar novamente
+
+            </button>
+
+        </div>
+        `;
+
+}
+
+
+/* ======================================================
+   TOAST
+   ====================================================== */
+
+function mostrarToast(
+    mensagem,
+    tipo = 'info'
+) {
+
+    const container =
+        document.getElementById(
+            'toastContainer'
+        );
+
+
+    const toast =
+        document.createElement(
+            'div'
+        );
+
+
+    toast.className =
+        'toast toast-' +
+        tipo;
+
+
+    toast.textContent =
+        mensagem;
+
+
+    container.appendChild(
+        toast
+    );
+
+
+    setTimeout(
+        function() {
+
+            toast.style.opacity =
+                '0';
+
+
+            toast.style.transform =
+                'translateY(10px)';
+
+
+            setTimeout(
+                function() {
+
+                    toast.remove();
+
+                },
+                300
+            );
+
+        },
+        4500
+    );
+
+}
+
+
+/* ======================================================
+   INFORMAÇÃO DE DEBUG
+   ====================================================== */
+
+console.log(
+    'Projeto de Vida 50+ iniciado.'
+);
+
+
+console.log(
+    'API configurada:',
+    apiConfigurada()
+        ? 'SIM'
+        : 'NÃO'
+);
+
+</script>
+
 </body>
 </html>

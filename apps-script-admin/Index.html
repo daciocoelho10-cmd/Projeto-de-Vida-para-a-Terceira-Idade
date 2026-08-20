@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <style>
+    :root {
+      --verde: #2E7D32;
+      --verde-claro: #E8F5E9;
+      --verde-escuro: #1B5E20;
+      --azul: #1565C0;
+      --azul-claro: #E3F2FD;
+      --azul-escuro: #0D47A1;
+      --amarelo: #F59E0B;
+      --amarelo-claro: #FEF3C7;
+      --amarelo-escuro: #D97706;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      margin: 0;
+      background: #F7F9FA;
+      color: #222;
+    }
+
+    header {
+      background: var(--verde);
+      color: #fff;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    header h1 {
+      font-size: 20px;
+      margin: 0;
+    }
+
+    header .usuario {
+      font-size: 14px;
+      background: rgba(255,255,255,0.15);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    nav.abas {
+      display: flex;
+      gap: 8px;
+      padding: 16px 24px 0;
+      background: #F7F9FA;
+      border-bottom: 2px solid #e2e2e2;
+    }
+
+    nav.abas button {
+      border: none;
+      background: transparent;
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #555;
+      cursor: pointer;
+      border-bottom: 4px solid transparent;
+      border-radius: 8px 8px 0 0;
+    }
+
+    nav.abas button.ativa {
+      color: var(--verde);
+      border-bottom-color: var(--verde);
+      background: #fff;
+    }
+
+    main {
+      padding: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .painel { display: none; }
+    .painel.ativa { display: block; }
+
+    .barra-acoes {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: none;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-primario { background: var(--azul); color: #fff; }
+    .btn-primario:hover { background: var(--azul-escuro); }
+
+    .btn-sucesso { background: var(--verde); color: #fff; }
+    .btn-sucesso:hover { background: var(--verde-escuro); }
+
+    .btn-aviso { background: var(--amarelo); color: #fff; }
+    .btn-aviso:hover { background: var(--amarelo-escuro); }
+
+    .btn-perigo { background: #C62828; color: #fff; }
+    .btn-perigo:hover { background: #8E0000; }
+
+    .btn-secundario { background: #e2e2e2; color: #333; }
+    .btn-secundario:hover { background: #cfcfcf; }
+
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .cartao {
+      background: #fff;
+      border: 2px solid #eee;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .cartao .topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .selo {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .selo-categoria { background: var(--verde-claro); color: var(--verde-escuro); }
+    .selo-publicado { background: var(--verde-claro); color: var(--verde-escuro); }
+    .selo-rascunho { background: var(--amarelo-claro); color: var(--amarelo-escuro); }
+
+    .cartao h3 { margin: 10px 0 6px; font-size: 18px; }
+    .cartao p.resumo { color: #555; margin: 0 0 10px; }
+
+    .acoes-cartao {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .acoes-cartao .btn { padding: 8px 16px; font-size: 13px; }
+
+    /* Modal */
+    .fundo-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      align-items: flex-start;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 30px 16px;
+      z-index: 50;
+    }
+    .fundo-modal.aberto { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      padding: 26px;
+      max-width: 560px;
+      width: 100%;
+    }
+
+    .modal h2 { margin-top: 0; color: var(--azul); }
+
+    label { display: block; font-weight: bold; margin: 14px 0 6px; font-size: 14px; }
+
+    input[type=text], textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    textarea { resize: vertical; min-height: 90px; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--azul); }
+
+    .modal-acoes {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    /* Estatísticas */
+    .grade-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      border-top: 6px solid var(--verde);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .stat.azul { border-top-color: var(--azul); }
+    .stat.amarelo { border-top-color: var(--amarelo); }
+
+    .stat .numero { font-size: 32px; font-weight: bold; color: #222; }
+    .stat .legenda { color: #666; font-size: 14px; margin-top: 4px; }
+
+    .barra-categoria {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .barra-categoria .nome { width: 260px; font-size: 14px; }
+    .barra-categoria .trilho {
+      flex: 1;
+      background: #eee;
+      border-radius: 999px;
+      height: 16px;
+      overflow: hidden;
+    }
+    .barra-categoria .preenchido {
+      background: var(--verde);
+      height: 100%;
+    }
+    .barra-categoria .valor { width: 30px; text-align: right; font-weight: bold; font-size: 14px; }
+
+    .aviso {
+      background: var(--amarelo-claro);
+      color: var(--amarelo-escuro);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .carregando { text-align: center; padding: 40px; color: #888; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #222;
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      z-index: 100;
+      max-width: 320px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    }
+    .toast.erro { background: #C62828; }
+    .toast.sucesso { background: var(--verde-escuro); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🌿 Painel Admin — Projeto de Vida 50+</h1>
+    <span class="usuario">👤 <?= nomeAdmin ?></span>
+  </header>
+
+  <nav class="abas">
+    <button id="abaBtnConteudos" class="ativa" onclick="mostrarAba('conteudos')">📚 Conteúdos</button>
+    <button id="abaBtnStats" onclick="mostrarAba('stats')">📊 Estatísticas</button>
+  </nav>
+
+  <main>
+
+    <!-- ABA CONTEÚDOS -->
+    <section id="painelConteudos" class="painel ativa">
+      <div class="barra-acoes">
+        <div></div>
+        <button class="btn btn-primario" onclick="abrirModalNovo()">➕ Novo Conteúdo</button>
+      </div>
+      <div id="listaConteudos"><div class="carregando">Carregando conteúdos...</div></div>
+    </section>
+
+    <!-- ABA ESTATÍSTICAS -->
+    <section id="painelStats" class="painel">
+      <div id="areaStats"><div class="carregando">Carregando estatísticas...</div></div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE CONTEÚDO -->
+  <div class="fundo-modal" id="fundoModal">
+    <div class="modal">
+      <h2 id="tituloModal">Novo Conteúdo</h2>
+      <form id="formConteudo" onsubmit="salvarConteudo(event)">
+        <label for="campoCategoria">Categoria *</label>
+        <select id="campoCategoria" required>
+          <option value="">Selecione...</option>
+        </select>
+
+        <label for="campoTitulo">Título *</label>
+        <input type="text" id="campoTitulo" required placeholder="Ex.: Caminhada: um exercício simples e acessível">
+
+        <label for="campoDescricao">Resumo (aparece no cartão da página inicial)</label>
+        <textarea id="campoDescricao" placeholder="Frase curta que resume o conteúdo"></textarea>
+
+        <label for="campoTexto">Texto completo</label>
+        <textarea id="campoTexto" rows="6" placeholder="Texto completo do artigo"></textarea>
+
+        <div class="modal-acoes">
+          <button type="button" class="btn btn-secundario" onclick="fecharModal()">Cancelar</button>
+          <button type="submit" class="btn btn-sucesso" id="btnSalvarConteudo">💾 Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIAS = [
+      'Alimentação Saudável',
+      'Exercícios Físicos',
+      'Saúde Mental',
+      'Prevenção de Doenças',
+      'Qualidade de Vida',
+      'Vida Social e Bem-Estar',
+      'Empreendedorismo e Investimentos Financeiros'
+    ];
+
+    let conteudosCache = [];
+    let linhaEmEdicao = null; // null = criando novo
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const sel = document.getElementById('campoCategoria');
+      CATEGORIAS.forEach(function (c) {
+        const op = document.createElement('option');
+        op.value = c;
+        op.textContent = c;
+        sel.appendChild(op);
+      });
+      carregarConteudos();
+    });
+
+    function mostrarAba(nome) {
+      document.getElementById('painelConteudos').classList.toggle('ativa', nome === 'conteudos');
+      document.getElementById('painelStats').classList.toggle('ativa', nome === 'stats');
+      document.getElementById('abaBtnConteudos').classList.toggle('ativa', nome === 'conteudos');
+      document.getElementById('abaBtnStats').classList.toggle('ativa', nome === 'stats');
+      if (nome === 'stats') carregarStats();
+    }
+
+    function escapeHTML(s) {
+      return String(s === undefined || s === null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function mostrarToast(msg, tipo) {
+      const t = document.createElement('div');
+      t.className = 'toast' + (tipo ? ' ' + tipo : '');
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(function () { t.remove(); }, 4000);
+    }
+
+    // ---------- CONTEÚDOS ----------
+
+    function carregarConteudos() {
+      google.script.run
+        .withSuccessHandler(function (dados) {
+          conteudosCache = dados;
+          renderizarConteudos(dados);
+        })
+        .withFailureHandler(function (erro) {
+          document.getElementById('listaConteudos').innerHTML =
+            '<div class="aviso">Erro ao carregar conteúdos: ' + escapeHTML(erro.message || erro) + '</div>';
+        })
+        .listarConteudos();
+    }
+
+    function renderizarConteudos(lista) {
+      const container = document.getElementById('listaConteudos');
+      if (!lista || lista.length === 0) {
+        container.innerHTML = '<div class="aviso">Nenhum conteúdo cadastrado ainda.</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+      lista.forEach(function (item) {
+        const publicado = item.ativo === true || String(item.ativo).toUpperCase() === 'TRUE';
+        const card = document.createElement('div');
+        card.className = 'cartao';
+        card.innerHTML =
+          '<div class="topo">' +
+            '<span class="selo selo-categoria">' + escapeHTML(item.categoria) + '</span>' +
+            '<span class="selo ' + (publicado ? 'selo-publicado' : 'selo-rascunho') + '">' +
+              (publicado ? '✅ Publicado' : '⏸️ Despublicado') +
+            '</span>' +
+          '</div>' +
+          '<h3>' + escapeHTML(item.titulo) + '</h3>' +
+          '<p class="resumo">' + escapeHTML(item.descricao || '(sem resumo)') + '</p>' +
+          '<div class="acoes-cartao">' +
+            '<button class="btn btn-primario" data-acao="editar">✏️ Editar</button>' +
+            '<button class="btn ' + (publicado ? 'btn-aviso' : 'btn-sucesso') + '" data-acao="alternar">' +
+              (publicado ? '⏸️ Despublicar' : '▶️ Publicar') +
+            '</button>' +
+            '<button class="btn btn-perigo" data-acao="excluir">🗑️ Excluir</button>' +
+          '</div>';
+
+        card.querySelector('[data-acao="editar"]').addEventListener('click', function () { abrirModalEdicao(item); });
+        card.querySelector('[data-acao="alternar"]').addEventListener('click', function () { alternarPublicado(item, !publicado); });
+        card.querySelector('[data-acao="excluir"]').addEventListener('click', function () { confirmarExclusao(item); });
+
+        container.appendChild(card);
+      });
+    }
+
+    function abrirModalNovo() {
+      linhaEmEdicao = null;
+      document.getElementById('tituloModal').textContent = 'Novo Conteúdo';
+      document.getElementById('formConteudo').reset();
+      document.getElementById('fundoModal').classList.add('aberto');
+    }
+
+    function abrirModalEdicao(item) {
+      linhaEmEdicao = item.__linha;
+      document.getElementById('tituloModal').textContent = 'Editar Conteúdo';
+      document.getElementById('campoCategoria').value = item.categoria || '';
+      document.getElementById('campoTitulo').value = item.titulo || '';
+      document.getElementById('campoDescricao').value = item.descricao || '';
+      document.getElementById('campoTexto').value = item.texto_completo || '';
+      document.getElementById('fundoModal').classList.add('aberto');
+    }
+
+    function fecharModal() {
+      document.getElementById('fundoModal').classList.remove('aberto');
+    }
+
+    function salvarConteudo(ev) {
+      ev.preventDefault();
+      const btn = document.getElementById('btnSalvarConteudo');
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+
+      const dados = {
+        categoria: document.getElementById('campoCategoria').value,
+        titulo: document.getElementById('campoTitulo').value.trim(),
+        descricao: document.getElementById('campoDescricao').value.trim(),
+        texto_completo: document.getElementById('campoTexto').value.trim()
+      };
+
+      const aoTerminar = function () {
+        btn.disabled = false;
+        btn.textContent = '💾 Salvar';
+      };
+
+      if (linhaEmEdicao) {
+        dados.__linha = linhaEmEdicao;
+        google.script.run
+          .withSuccessHandler(function () { aoTerminar(); fecharModal(); mostrarToast('Conteúdo atualizado!', 'sucesso'); carregarConteudos(); })
+          .withFailureHandler(function (erro) { aoTerminar(); mostrarToast('Erro: ' + (erro.message || erro), 'erro'); })
+          .atualizarConteudo(dados);
+      } else {
+        google.script.run
+          .withSuccessHandler(function () { aoTerminar(); fecharModal(); mostrarToast('Conteúdo criado!', 'sucesso'); carregarConteudos(); })
+          .withFailureHandler(function (erro) { aoTerminar(); mostrarToast('Erro: ' + (erro.message || erro), 'erro'); })
+          .adicionarConteudo(dados);
+      }
+    }
+
+    function alternarPublicado(item, novoValor) {
+      google.script.run
+        .withSuccessHandler(function () {
+          mostrarToast(novoValor ? 'Conteúdo publicado!' : 'Conteúdo despublicado.', 'sucesso');
+          carregarConteudos();
+        })
+        .withFailureHandler(function (erro) { mostrarToast('Erro: ' + (erro.message || erro), 'erro'); })
+        .alternarPublicado(item.__linha, novoValor);
+    }
+
+    function confirmarExclusao(item) {
+      const ok = window.confirm('Excluir definitivamente "' + item.titulo + '"?\n\nEsta ação não pode ser desfeita. Se você só quer tirar do site, use "Despublicar" em vez de excluir.');
+      if (!ok) return;
+
+      google.script.run
+        .withSuccessHandler(function () { mostrarToast('Conteúdo excluído.', 'sucesso'); carregarConteudos(); })
+        .withFailureHandler(function (erro) { mostrarToast('Erro: ' + (erro.message || erro), 'erro'); })
+        .excluirConteudo(item.__linha);
+    }
+
+    // ---------- ESTATÍSTICAS ----------
+
+    function carregarStats() {
+      document.getElementById('areaStats').innerHTML = '<div class="carregando">Carregando estatísticas...</div>';
+      google.script.run
+        .withSuccessHandler(renderizarStats)
+        .withFailureHandler(function (erro) {
+          document.getElementById('areaStats').innerHTML =
+            '<div class="aviso">Erro ao carregar estatísticas: ' + escapeHTML(erro.message || erro) + '</div>';
+        })
+        .obterEstatisticas();
+    }
+
+    function renderizarStats(stats) {
+      const area = document.getElementById('areaStats');
+
+      let html = '<div class="grade-stats">' +
+        '<div class="stat"><div class="numero">' + stats.totalConteudosPublicados + '</div><div class="legenda">Conteúdos publicados</div></div>' +
+        '<div class="stat azul"><div class="numero">' + stats.totalCadastros + '</div><div class="legenda">Cadastros no total</div></div>' +
+        '<div class="stat amarelo"><div class="numero">' + stats.totalAssinantesNewsletter + '</div><div class="legenda">Assinantes da newsletter</div></div>' +
+        '</div>';
+
+      html += '<div class="cartao"><h3>Conteúdos publicados por categoria</h3>';
+      const maxCategoria = Math.max(1, Math.max.apply(null, Object.values(stats.publicadosPorCategoria)));
+      Object.keys(stats.publicadosPorCategoria).forEach(function (cat) {
+        const val = stats.publicadosPorCategoria[cat];
+        const pct = Math.round((val / maxCategoria) * 100);
+        html += '<div class="barra-categoria">' +
+          '<div class="nome">' + escapeHTML(cat) + '</div>' +
+          '<div class="trilho"><div class="preenchido" style="width:' + pct + '%"></div></div>' +
+          '<div class="valor">' + val + '</div>' +
+          '</div>';
+      });
+      html += '</div>';
+
+      const meses = Object.keys(stats.cadastrosPorMes).sort();
+      html += '<div class="cartao"><h3>Cadastros por mês</h3>';
+      if (meses.length === 0) {
+        html += '<p class="resumo">Ainda não há cadastros registrados.</p>';
+      } else {
+        meses.forEach(function (m) {
+          html += '<div class="barra-categoria">' +
+            '<div class="nome">' + escapeHTML(m) + '</div>' +
+            '<div class="trilho"><div class="preenchido" style="width:' + Math.min(100, stats.cadastrosPorMes[m] * 20) + '%"></div></div>' +
+            '<div class="valor">' + stats.cadastrosPorMes[m] + '</div>' +
+            '</div>';
+        });
+      }
+      html += '</div>';
+
+      area.innerHTML = html;
+    }
+  </script>
+
+</body>
+</html>

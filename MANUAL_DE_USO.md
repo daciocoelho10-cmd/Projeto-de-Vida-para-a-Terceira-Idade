@@ -1,6 +1,6 @@
 # 📖 Manual de Uso — Projeto de Vida 50+
 
-> Manual para quem vai **usar** o site no dia a dia. Não é preciso saber nada de tecnologia. Atualizado em 20/08/2026.
+> Manual para quem vai **usar** o site no dia a dia. Não é preciso saber nada de tecnologia. Atualizado em 20/08/2026 (agora com o Painel Administrativo).
 
 ## 🚪 Como acessar o site
 
@@ -51,9 +51,44 @@ Na seção de boletim, preencha nome e contato e clique em assinar — é a vers
 
 ---
 
+## 🔐 Painel Administrativo (para o Luciano e o Dácio)
+
+O painel é a forma fácil de publicar conteúdo novo e acompanhar números **sem precisar mexer direto na planilha**.
+
+**👉 https://script.google.com/macros/s/AKfycby8CZUzBc5wkPH4XUm2YFVI_1BgS6SaaB-9ofxeHKon-co2ufYfEjSgX3soi-q3LdPsNg/exec**
+
+### Como entrar
+
+1. Abra o link acima
+2. O Google vai pedir para você fazer login com sua **conta Google** (a mesma que você usa no Gmail)
+3. Se o seu e-mail estiver na lista de administradores, o painel abre. Se não estiver, aparece uma tela educada avisando que o acesso não está liberado — nesse caso, fale com o Luciano para ser adicionado
+
+Hoje estão liberados: `diretoriaadmlotus@gmail.com` (Luciano) e `coelhodacio007@gmail.com` (Dácio).
+
+**Para liberar alguém novo:** abra a planilha (link abaixo), aba **Admins**, e adicione uma linha com o e-mail da pessoa, o nome dela, e a palavra `ativo` na coluna status. Não precisa mexer em código nenhum — é só digitar na planilha.
+
+### Aba "Conteúdos" do painel
+
+- **➕ Novo Conteúdo:** escolha a categoria, escreva o título, um resumo curto e o texto completo — e salve
+- **✏️ Editar:** corrige qualquer conteúdo já publicado
+- **⏸️ Despublicar / ▶️ Publicar:** tira ou coloca o conteúdo de volta no site, sem apagar nada (pode publicar de novo quando quiser)
+- **🗑️ Excluir:** apaga o conteúdo **de vez** da planilha (pede confirmação antes) — use só quando tiver certeza; se for só tirar do ar por enquanto, use "Despublicar"
+
+### Aba "Estatísticas" do painel
+
+Mostra só números — nunca nomes, e-mails ou telefones de ninguém:
+- Quantos conteúdos estão publicados, por categoria
+- Total de pessoas cadastradas
+- Quantas aceitaram receber a newsletter
+- Cadastros por mês
+
+---
+
 ## 🔗 Links úteis
 
 - **Site:** https://daciocoelho10-cmd.github.io/Projeto-de-Vida-para-a-Terceira-Idade/
+- **Painel Administrativo:** https://script.google.com/macros/s/AKfycby8CZUzBc5wkPH4XUm2YFVI_1BgS6SaaB-9ofxeHKon-co2ufYfEjSgX3soi-q3LdPsNg/exec
 - **Planilha (banco de dados):** https://docs.google.com/spreadsheets/d/1dxmhyBUyEdnTDNLXH_LLRy1gorib8Ofpd9qLADfbj7E/edit
-- **Editor do backend (Apps Script):** https://script.google.com/d/1ITC3AWtdm9zG0FbJWEhsx-r78gnHga1k27twPe4vI-f19_bi8plUxhoo/edit
+- **Editor do backend do site (Apps Script):** https://script.google.com/d/1ITC3AWtdm9zG0FbJWEhsx-r78gnHga1k27twPe4vI-f19_bi8plUxhoo/edit
+- **Editor do painel admin (Apps Script):** https://script.google.com/d/12QlRGF-Ra2Nmq6V--diPloJyDJJ6Dva3ZGyaFmpqiujywGj--FeM8USM/edit
 - **Documentação técnica:** [ESPECIFICACAO.md](ESPECIFICACAO.md) · **Lições da correção:** [CORRECOES_E_LICOES.md](CORRECOES_E_LICOES.md)

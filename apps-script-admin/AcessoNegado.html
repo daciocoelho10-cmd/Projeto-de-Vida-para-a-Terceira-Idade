@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <style>
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #E3F2FD;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .caixa {
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px 36px;
+      max-width: 460px;
+      text-align: center;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+      border-top: 8px solid #F59E0B;
+    }
+    .icone {
+      font-size: 52px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      color: #1565C0;
+      font-size: 22px;
+      margin: 0 0 12px;
+    }
+    p {
+      color: #444;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 8px 0;
+    }
+    .email {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 14px;
+      background: #FEF3C7;
+      color: #D97706;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="caixa">
+    <div class="icone">🔒</div>
+    <h1>Acesso não autorizado</h1>
+    <p>Este painel é restrito à administração do <strong>Projeto de Vida 50+</strong>.</p>
+    <? if (emailAdmin) { ?>
+      <p>Você entrou com a conta:</p>
+      <span class="email"><?= emailAdmin ?></span>
+      <p>Se acha que deveria ter acesso, fale com o <strong>Luciano</strong> para ser adicionado à lista de administradores.</p>
+    <? } else { ?>
+      <p>Não conseguimos identificar sua conta Google. Tente recarregar a página e fazer login novamente.</p>
+    <? } ?>
+  </div>
+</body>
+</html>

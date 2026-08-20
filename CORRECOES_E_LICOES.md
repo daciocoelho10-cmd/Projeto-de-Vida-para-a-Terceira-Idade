@@ -56,7 +56,28 @@ const SCRIPT_URL = 'COLOQUE_A_URL_DO_SEU_WEBAPP_AQUI';
 
 ---
 
+## 5. Painel Administrativo: mesma "pegadinha do checkbox", disfarçada diferente
+
+**O que era:** para testar as funções do painel sem depender do login Google (que só um navegador de verdade consegue fazer), escrevi um script de teste que reproduzia, célula por célula, as mesmas operações que o painel faz na planilha. Ao tentar achar a "primeira linha vazia" para adicionar um conteúdo de teste, o script varreu a planilha inteira (1000 linhas) sem achar nenhuma — e travou tentando escrever na linha 1001, que não existe.
+
+**Causa:** a coluna `ativo` é checkbox. Quando o **Apps Script** lê essa coluna (`getValues()`), uma célula desmarcada vem como booleano `false` de verdade. Mas quando se lê a **mesma planilha pela API REST do Google Sheets** (o jeito que o script de teste lê), a célula desmarcada vem como **texto** `"FALSE"` — parecido, mas não é a mesma coisa para o computador (`false !== "FALSE"`). O script de teste só sabia reconhecer `false` (booleano), então nunca reconhecia uma linha como "vazia de verdade".
+
+**Correção:** ajustei o script de teste para aceitar as duas formas (`false` booleano OU texto `"FALSE"`) como "célula vazia". Isso não exigiu mudar o `Code.js` do painel — ele já roda dentro do Apps Script, onde a leitura sempre vem como booleano de verdade, então a lógica dele já estava certa desde o início.
+
+**Como evitar no futuro:** se algum dia você (ou alguém ajudando) escrever um teste ou uma ferramenta que lê a planilha **por fora do Apps Script** (por exemplo, direto pela API do Google, ou por uma automação em outra linguagem), lembre que colunas de checkbox podem aparecer como texto `"TRUE"`/`"FALSE"` em vez de booleano `true`/`false`. Sempre aceite as duas formas ao verificar se algo está "ligado", "vazio" ou "ativo".
+
+## 6. Painel: por que virou um projeto Apps Script separado
+
+**Contexto (não é bem um "erro", é uma decisão de arquitetura importante de entender):** o site já tinha um backend publicado (a API pública que faz a grade de conteúdos e os cadastros funcionarem). Cada planilha Google só pode ter **um** projeto de Apps Script "vinculado" a ela (o que aparece em Extensões → Apps Script). Se eu tivesse colocado o código do painel dentro desse mesmo projeto vinculado, qualquer erro ou reconfiguração no painel poderia arriscar derrubar a API pública que o site já usa em produção.
+
+**Solução:** criei um segundo projeto Apps Script, **sem vínculo** com a planilha (um projeto "avulso"), que simplesmente abre a mesma planilha por ID (`SpreadsheetApp.openById(...)`). Os dois projetos são publicados separadamente, com URLs diferentes, e nunca interferem um no outro.
+
+**Como evitar problema no futuro:** se for criar uma terceira ferramenta que também mexe nessa planilha (por exemplo, um app para os voluntários responderem perguntas), o caminho é o mesmo: criar mais um projeto Apps Script avulso, sempre acessando a planilha por ID. Nunca é necessário (nem possível) ter dois projetos vinculados na mesma planilha.
+
+---
+
 ## ✅ O que foi testado e confirmado
 
 - **Leitura (GET):** a URL pública devolve `{"status":"success","data":[...]}` com os conteúdos publicados (15 no total: 1 de exemplo original + 14 novos, cobrindo as 7 categorias do site).
 - **Gravação (POST):** enviei um cadastro de teste marcado `TESTE-E2E-VIDA50`, confirmei que a linha apareceu na aba `Usuários` da planilha, e depois **removi essa linha de teste** — a planilha ficou como estava antes, só com o conteúdo novo de verdade.
+- **Painel Administrativo (adicionado depois):** allowlist de admins (Luciano e Dácio autorizados, e-mail estranho bloqueado), criação de conteúdo de teste marcado `TESTE-PAINEL-ADMIN-VIDA50`, edição do título, despublicação (`ativo = false`) e exclusão definitiva — todos os 10 testes automatizados passaram, e a planilha voltou exatamente ao número de linhas de antes. A API pública do site foi conferida de novo depois desses testes e continua devolvendo os 15 conteúdos certos, sem nenhum resquício do teste.

@@ -1,6 +1,6 @@
 # 📄 Especificação do Sistema — Projeto de Vida 50+
 
-> Atualizada em 20/08/2026 para refletir o sistema **como ele é hoje** (backend criado do zero e ligado ao site). A visão original do curso (`Documento SITE.docx`) segue como roteiro de evolução ao final.
+> Atualizada em 20/08/2026 para refletir o sistema **como ele é hoje** (backend criado do zero, ligado ao site, e Painel Administrativo adicionado). A visão original do curso (`Documento SITE.docx`) segue como roteiro de evolução ao final.
 
 **Nome do projeto:** Projeto de Vida 50+
 
@@ -37,8 +37,11 @@ Navegador (GitHub Pages)                 Google
 | `apps-script/backend.js` | Código do backend (Apps Script) — fonte da verdade, versionado no repo |
 | `apps-script/appsscript.json` | Manifesto do projeto Apps Script (fuso horário, permissões, configuração do Web App) |
 | `apps-script/.clasp.json` | Aponta o projeto local para o script publicado no Google (usado pelo `clasp`) |
+| `apps-script-admin/Code.js` | Código do Painel Administrativo — projeto Apps Script **separado** do backend público |
+| `apps-script-admin/Index.html` / `AcessoNegado.html` | Telas do painel (logado / sem permissão) |
+| `apps-script-admin/appsscript.json` | Manifesto do painel (login com conta Google, executa como o dono) |
 | `ESPECIFICACAO.md` | Este arquivo |
-| `MANUAL_DE_USO.md` | Manual para quem usa o site no dia a dia |
+| `MANUAL_DE_USO.md` | Manual para quem usa o site e o painel no dia a dia |
 | `CORRECOES_E_LICOES.md` | O que estava quebrado, como foi corrigido e como evitar de novo |
 
 ---
@@ -61,6 +64,11 @@ Navegador (GitHub Pages)                 Google
 ### 4. Seções estáticas (não usam a API)
 - Histórias Inspiradoras, Perguntas Frequentes (FAQ) e Contato — texto fixo já escrito diretamente no `index.html`
 
+### 5. Painel Administrativo
+- Login com conta Google; só quem estiver na aba `Admins` da planilha entra (ver seção própria abaixo)
+- Aba "Conteúdos": listar, criar, editar, publicar/despublicar e excluir conteúdos
+- Aba "Estatísticas": números agregados (conteúdos publicados por categoria, total de cadastros, cadastros por mês, total de assinantes da newsletter) — nunca lista nomes, e-mails ou telefones
+
 ---
 
 ## 🗄️ Banco de dados (planilha)
@@ -71,6 +79,7 @@ Planilha: https://docs.google.com/spreadsheets/d/1dxmhyBUyEdnTDNLXH_LLRy1gorib8O
 |---|---|
 | `Conteúdos` | id, tipo_item, categoria, titulo, descricao, texto_completo, imagem_url, video_url, data_publicacao, ativo |
 | `Usuários` | id, nome, telefone, email, data_nascimento, interesses, data_registo, aceita_comunicacoes, ativo |
+| `Admins` | email, nome, status (`ativo`/qualquer outra coisa = bloqueado) — controla quem entra no Painel Administrativo |
 
 ### Regras de dados
 - **IDs:** numéricos sequenciais gerados pelo backend
@@ -100,6 +109,35 @@ clasp update-deployment AKfycbyoUQBccbZAEHz12Yzxxq2a9P2Z-xHZKDrS0ENKuI0W1VEQajKA
 ```
 
 A URL pública (`SCRIPT_URL` no `index.html`) não muda entre versões.
+
+---
+
+## 🛠️ Painel Administrativo (projeto Apps Script separado)
+
+**Por quê um projeto separado?** O Web App público (API do site) já está em produção e não pode arriscar mudar de URL ou de configuração de acesso. Um Apps Script vinculado (container-bound) a uma planilha só permite **um** projeto por planilha — então o painel é um projeto **standalone**, independente, que abre a mesma planilha por ID (`SpreadsheetApp.openById`). Os dois projetos nunca se tocam: se um quebrar, o outro continua funcionando.
+
+- **Editor:** https://script.google.com/d/12QlRGF-Ra2Nmq6V--diPloJyDJJ6Dva3ZGyaFmpqiujywGj--FeM8USM/edit
+- **Web App:** https://script.google.com/macros/s/AKfycby8CZUzBc5wkPH4XUm2YFVI_1BgS6SaaB-9ofxeHKon-co2ufYfEjSgX3soi-q3LdPsNg/exec
+- **Deployment:** `executeAs: USER_DEPLOYING` (roda com a conta do Luciano — quem acessa não precisa ter permissão na planilha), `access: ANYONE` (exige login com **alguma** conta Google, mas não é anônimo como a API pública)
+
+### Como funciona o controle de quem entra
+
+O login do Google só garante que a pessoa tem uma conta — não que ela pode usar o painel. Quem decide isso é a aba `Admins` da planilha: a cada acesso, `doGet()` lê o e-mail de quem está logado (`Session.getActiveUser().getEmail()`) e confere na aba `Admins` se existe uma linha com esse e-mail e status `ativo`. Se sim, mostra o painel (`Index.html`); se não, mostra uma tela de acesso negado (`AcessoNegado.html`). Toda função do servidor que lê ou grava dado (`listarConteudos`, `adicionarConteudo` etc.) refaz essa checagem sozinha — importante porque `google.script.run` permite chamar qualquer função do projeto pelo console do navegador, então a tela mostrada não é, por si só, proteção suficiente.
+
+### Funções do servidor (`Code.js`)
+
+| Função | O que faz |
+|---|---|
+| `listarConteudos()` | Lista todos os conteúdos (`tipo_item = conteudo_informativo`) |
+| `adicionarConteudo(dados)` | Cria um conteúdo novo (`ativo = true` por padrão) |
+| `atualizarConteudo(dados)` | Edita categoria/título/resumo/texto de um conteúdo existente |
+| `alternarPublicado(linha, ativo)` | Liga/desliga a coluna `ativo` (soft delete — nada é apagado) |
+| `excluirConteudo(linha)` | Remove a linha **de verdade** da planilha (ação distinta de despublicar, com confirmação no painel) |
+| `obterEstatisticas()` | Só números agregados: conteúdos publicados por categoria, total de cadastros, cadastros por mês, total de assinantes — nunca nomes/contatos |
+
+### Testes
+
+Sem um projeto GCP customizado vinculado, `clasp run` não funciona neste ambiente para chamar as funções remotamente. A validação foi feita reproduzindo as mesmas operações de planilha (mesmo schema, mesma lógica de "primeira linha livre") diretamente contra a planilha de produção, com registro marcado `TESTE-PAINEL-ADMIN-VIDA50` criado e removido ao final — ver `CORRECOES_E_LICOES.md` para o detalhe e a pegadinha encontrada nesse processo.
 
 ---
 

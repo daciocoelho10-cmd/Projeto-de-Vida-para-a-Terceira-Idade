@@ -6,10 +6,22 @@
  * Isso existe para não arriscar mexer nas configurações do Web App público
  * (que o site já usa em produção e não pode mudar de URL).
  *
- * Login: o deployment exige conta Google ("Qualquer pessoa com Conta do
- * Google"), executando como o dono do projeto (Luciano). A autorização de
- * quem pode ENTRAR de fato é controlada aqui dentro, pela aba "Admins" da
- * planilha (allowlist por e-mail) — não pelo Google.
+ * LOGIN (v2 — e-mail + senha próprios do painel):
+ * A primeira versão exigia login com conta Google, mas isso não funcionou
+ * para um dos dois administradores (erro 404 no navegador dele). Por isso
+ * o deployment agora é público (ANYONE_ANONYMOUS, sem exigir conta Google)
+ * e o controle de acesso é feito inteiramente aqui dentro: e-mail + senha
+ * próprios, conferidos contra a aba "Admins" da planilha.
+ *
+ * - Senha nunca é gravada em texto puro: só o hash SHA-256 (com salt único
+ *   por pessoa) fica na planilha, nas colunas hash_senha/salt.
+ * - Sessão: um token aleatório (Utilities.getUuid()) é devolvido no login
+ *   e guardado pelo NAVEGADOR (localStorage) — o servidor guarda o mapa
+ *   token → e-mail no CacheService (rápido, mas o limite da plataforma é
+ *   6h) com um reforço no PropertiesService para durar até ~12h de verdade
+ *   (ver validarSessao_).
+ * - Bloqueio simples: 5 senhas erradas seguidas para o mesmo e-mail
+ *   bloqueiam novas tentativas por 15 minutos.
  */
 
 // ==================== CONFIGURAÇÕES ====================
@@ -27,6 +39,11 @@ const CATEGORIAS_VALIDAS = [
   "Vida Social e Bem-Estar",
   "Empreendedorismo e Investimentos Financeiros",
 ];
+
+const SESSAO_MAX_MS = 12 * 60 * 60 * 1000; // ~12h pedidas
+const CACHE_MAX_S = 21600; // 6h — limite máximo do CacheService do Apps Script
+const LOCKOUT_S = 15 * 60; // 15 minutos
+const MAX_TENTATIVAS = 5;
 
 // ==================== HELPERS DE PLANILHA ====================
 // (mesmo padrão usado no backend público — duplicado aqui de propósito,
@@ -116,77 +133,245 @@ function isAdminAtivo(v) {
   return String(v || "").trim().toLowerCase() === "ativo";
 }
 
-// ==================== LOGIN / AUTORIZAÇÃO ====================
+function normalizarEmail_(email) {
+  return String(email || "").trim().toLowerCase();
+}
 
-function getEmailUsuarioAtual_() {
-  try {
-    const email = Session.getActiveUser().getEmail();
-    return email ? email.trim().toLowerCase() : "";
-  } catch (e) {
-    return "";
+// ==================== SENHA (hash + salt) ====================
+
+/**
+ * sha256(senha + "|" + salt) em hexadecimal minúsculo. Precisa bater
+ * exatamente com o algoritmo usado para gerar as senhas provisórias
+ * iniciais (script fora do Apps Script, mesmo formato de entrada).
+ */
+function calcularHash_(senha, salt) {
+  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, senha + "|" + salt, Utilities.Charset.UTF_8);
+  return bytes.map(function (b) {
+    const v = (b < 0 ? b + 256 : b).toString(16);
+    return v.length === 1 ? "0" + v : v;
+  }).join("");
+}
+
+function gerarSalt_() {
+  return Utilities.getUuid();
+}
+
+// ==================== ADMINS (allowlist + credenciais) ====================
+
+function buscarAdminAtivo_(email) {
+  const alvo = normalizarEmail_(email);
+  if (!alvo) return null;
+  const admins = sheetToJson(SHEET_ADMINS);
+  const encontrado = admins.find(function (a) {
+    return normalizarEmail_(a.email) === alvo && isAdminAtivo(a.status);
+  });
+  return encontrado || null;
+}
+
+// ==================== TENTATIVAS / BLOQUEIO ====================
+
+function estaBloqueado_(email) {
+  const cache = CacheService.getScriptCache();
+  return !!cache.get("bloqueado:" + normalizarEmail_(email));
+}
+
+function registrarTentativaFalha_(email) {
+  const cache = CacheService.getScriptCache();
+  const chave = "tentativas:" + normalizarEmail_(email);
+  const atual = (parseInt(cache.get(chave), 10) || 0) + 1;
+  cache.put(chave, String(atual), LOCKOUT_S);
+  if (atual >= MAX_TENTATIVAS) {
+    cache.put("bloqueado:" + normalizarEmail_(email), "1", LOCKOUT_S);
   }
 }
 
-/**
- * Confere o e-mail do usuário logado contra a aba "Admins" (colunas
- * email, nome, status). Só quem estiver com status "ativo" entra.
- */
-function verificarAdmin_(email) {
-  if (!email) return { autorizado: false, nome: "", email: "" };
+function limparTentativas_(email) {
+  const cache = CacheService.getScriptCache();
+  const alvo = normalizarEmail_(email);
+  cache.remove("tentativas:" + alvo);
+  cache.remove("bloqueado:" + alvo);
+}
 
-  const admins = sheetToJson(SHEET_ADMINS);
-  const encontrado = admins.find(function (a) {
-    return String(a.email || "").trim().toLowerCase() === email && isAdminAtivo(a.status);
-  });
+// ==================== SESSÃO (token) ====================
+// CacheService é rápido mas tem limite de 6h (é o máximo permitido pela
+// plataforma). Para durar até ~12h como pedido, guardamos também a data de
+// emissão no PropertiesService (sem expiração automática) e conferimos a
+// idade manualmente — se o cache "esqueceu" mas ainda não passou de 12h,
+// a sessão é revalidada e recolocada no cache.
 
-  if (!encontrado) return { autorizado: false, nome: "", email: email };
+function criarSessao_(email) {
+  const token = Utilities.getUuid();
+  const agora = Date.now();
+  CacheService.getScriptCache().put("sessao:" + token, email, CACHE_MAX_S);
+  PropertiesService.getScriptProperties().setProperty("sessao:" + token, JSON.stringify({ email: email, emitidoEm: agora }));
+  return token;
+}
 
-  return { autorizado: true, nome: encontrado.nome || email, email: email };
+function validarSessao_(token) {
+  if (!token) return null;
+
+  const cache = CacheService.getScriptCache();
+  const doCache = cache.get("sessao:" + token);
+  if (doCache) return doCache;
+
+  const props = PropertiesService.getScriptProperties();
+  const bruto = props.getProperty("sessao:" + token);
+  if (!bruto) return null;
+
+  let dados;
+  try {
+    dados = JSON.parse(bruto);
+  } catch (e) {
+    props.deleteProperty("sessao:" + token);
+    return null;
+  }
+
+  if (Date.now() - dados.emitidoEm > SESSAO_MAX_MS) {
+    props.deleteProperty("sessao:" + token);
+    return null;
+  }
+
+  // Cache expirou (>6h) mas sessão ainda vale — repõe para acelerar as
+  // próximas checagens.
+  cache.put("sessao:" + token, dados.email, CACHE_MAX_S);
+  return dados.email;
+}
+
+function encerrarSessao_(token) {
+  if (!token) return;
+  CacheService.getScriptCache().remove("sessao:" + token);
+  PropertiesService.getScriptProperties().deleteProperty("sessao:" + token);
 }
 
 /**
  * Toda função chamada pelo cliente (google.script.run) que mexe ou lê dado
- * sensível PRECISA passar por aqui primeiro — o HTML servido (Index vs
- * AcessoNegado) não impede, por si só, que alguém chame uma função do
- * servidor diretamente pelo console do navegador.
+ * sensível PRECISA passar por aqui primeiro — a tela mostrada no navegador
+ * não impede, por si só, que alguém chame uma função do servidor
+ * diretamente pelo console.
  */
-function exigirAdmin_() {
-  const email = getEmailUsuarioAtual_();
-  const admin = verificarAdmin_(email);
-  if (!admin.autorizado) {
-    throw new Error("Acesso não autorizado. Fale com o Luciano para ser adicionado à lista de administradores.");
-  }
+function exigirSessaoValida_(token) {
+  const email = validarSessao_(token);
+  if (!email) throw new Error("Sessão expirada. Faça login novamente.");
+
+  const admin = buscarAdminAtivo_(email);
+  if (!admin) throw new Error("Acesso não autorizado.");
+
   return admin;
 }
 
 // ==================== PÁGINA (doGet) ====================
+// Sempre serve a mesma página; o JavaScript do lado do navegador decide se
+// mostra a tela de login, a tela de trocar senha ou o painel, com base no
+// token guardado no localStorage (ver Index.html).
 
 function doGet(e) {
-  const email = getEmailUsuarioAtual_();
-  const admin = verificarAdmin_(email);
-
-  const template = HtmlService.createTemplateFromFile(admin.autorizado ? "Index" : "AcessoNegado");
-  template.nomeAdmin = admin.nome;
-  template.emailAdmin = email;
-
-  return template
-    .evaluate()
+  return HtmlService.createHtmlOutputFromFile("Index")
     .setTitle("Painel Admin — Projeto de Vida 50+")
     .addMetaTag("viewport", "width=device-width, initial-scale=1");
 }
 
+// ==================== API — LOGIN / SESSÃO ====================
+
+const MENSAGEM_LOGIN_INVALIDO = "E-mail ou senha incorretos.";
+
+function login(email, senha) {
+  const alvo = normalizarEmail_(email);
+
+  if (!alvo || !senha) {
+    return { sucesso: false, mensagem: MENSAGEM_LOGIN_INVALIDO };
+  }
+
+  if (estaBloqueado_(alvo)) {
+    return { sucesso: false, mensagem: "Muitas tentativas erradas. Tente novamente em 15 minutos." };
+  }
+
+  const admin = buscarAdminAtivo_(alvo);
+  if (!admin || !admin.hash_senha || !admin.salt) {
+    registrarTentativaFalha_(alvo);
+    return { sucesso: false, mensagem: MENSAGEM_LOGIN_INVALIDO };
+  }
+
+  const hashCalculado = calcularHash_(String(senha), admin.salt);
+  if (hashCalculado !== admin.hash_senha) {
+    registrarTentativaFalha_(alvo);
+    return { sucesso: false, mensagem: MENSAGEM_LOGIN_INVALIDO };
+  }
+
+  limparTentativas_(alvo);
+  const token = criarSessao_(admin.email);
+
+  return {
+    sucesso: true,
+    token: token,
+    nome: admin.nome || admin.email,
+    precisaTrocarSenha: isAtivo(admin.senha_provisoria),
+  };
+}
+
+function validarToken(token) {
+  const email = validarSessao_(token);
+  if (!email) return { valido: false };
+
+  const admin = buscarAdminAtivo_(email);
+  if (!admin) return { valido: false };
+
+  return {
+    valido: true,
+    nome: admin.nome || admin.email,
+    precisaTrocarSenha: isAtivo(admin.senha_provisoria),
+  };
+}
+
+function logout(token) {
+  encerrarSessao_(token);
+  return { status: "success" };
+}
+
+/**
+ * Define uma senha nova (mínimo 8 caracteres) — usada tanto para cumprir a
+ * troca obrigatória da senha provisória quanto, no futuro, se algum admin
+ * quiser trocar a própria senha por vontade própria.
+ */
+function trocarSenha(token, novaSenha) {
+  const admin = exigirSessaoValida_(token);
+
+  const senha = String(novaSenha || "");
+  if (senha.length < 8) {
+    throw new Error("A nova senha precisa ter pelo menos 8 caracteres.");
+  }
+
+  const novoSalt = gerarSalt_();
+  const novoHash = calcularHash_(senha, novoSalt);
+
+  const sheet = getSheet(SHEET_ADMINS);
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  const colHash = headers.indexOf("hash_senha") + 1;
+  const colSalt = headers.indexOf("salt") + 1;
+  const colProv = headers.indexOf("senha_provisoria") + 1;
+
+  if (!colHash || !colSalt || !colProv) {
+    throw new Error('Colunas de senha não encontradas na aba "Admins".');
+  }
+
+  sheet.getRange(admin.__linha, colHash).setValue(novoHash);
+  sheet.getRange(admin.__linha, colSalt).setValue(novoSalt);
+  sheet.getRange(admin.__linha, colProv).setValue(false);
+
+  return { status: "success" };
+}
+
 // ==================== API — CONTEÚDOS ====================
 
-function listarConteudos() {
-  exigirAdmin_();
+function listarConteudos(token) {
+  exigirSessaoValida_(token);
   const conteudos = sheetToJson(SHEET_CONTEUDOS);
   return conteudos.filter(function (item) {
     return String(item.tipo_item) === "conteudo_informativo";
   });
 }
 
-function adicionarConteudo(dados) {
-  exigirAdmin_();
+function adicionarConteudo(token, dados) {
+  exigirSessaoValida_(token);
 
   const categoria = String(dados.categoria || "").trim();
   const titulo = String(dados.titulo || "").trim();
@@ -212,8 +397,8 @@ function adicionarConteudo(dados) {
   return { status: "success" };
 }
 
-function atualizarConteudo(dados) {
-  exigirAdmin_();
+function atualizarConteudo(token, dados) {
+  exigirSessaoValida_(token);
 
   const linha = parseInt(dados.__linha, 10);
   if (!linha) throw new Error("Não foi possível identificar a linha do conteúdo na planilha.");
@@ -242,8 +427,8 @@ function atualizarConteudo(dados) {
  * Publicar/despublicar: liga ou desliga a coluna "ativo" — o conteúdo
  * continua na planilha, só some/aparece no site.
  */
-function alternarPublicado(linha, ativo) {
-  exigirAdmin_();
+function alternarPublicado(token, linha, ativo) {
+  exigirSessaoValida_(token);
 
   const l = parseInt(linha, 10);
   if (!l) throw new Error("Linha inválida.");
@@ -261,8 +446,8 @@ function alternarPublicado(linha, ativo) {
  * Excluir de verdade (diferente de despublicar): remove a linha da
  * planilha. Usado só quando o admin confirma explicitamente.
  */
-function excluirConteudo(linha) {
-  exigirAdmin_();
+function excluirConteudo(token, linha) {
+  exigirSessaoValida_(token);
 
   const l = parseInt(linha, 10);
   if (!l) throw new Error("Linha inválida.");
@@ -275,8 +460,8 @@ function excluirConteudo(linha) {
 // ==================== API — ESTATÍSTICAS ====================
 // Só números agregados — nunca nome, e-mail ou telefone de ninguém.
 
-function obterEstatisticas() {
-  exigirAdmin_();
+function obterEstatisticas(token) {
+  exigirSessaoValida_(token);
 
   const conteudos = sheetToJson(SHEET_CONTEUDOS).filter(function (item) {
     return String(item.tipo_item) === "conteudo_informativo";
@@ -321,7 +506,7 @@ function obterEstatisticas() {
 // ==================== TESTE (rodar manualmente / via clasp run) ====================
 
 function testarPainel() {
-  Logger.log("=== Teste Painel Admin — Projeto de Vida 50+ ===");
+  Logger.log("=== Teste Painel Admin — Projeto de Vida 50+ (login próprio) ===");
   try {
     const ss = getSpreadsheet();
     Logger.log("Conexão OK. Nome da planilha: " + ss.getName());
@@ -329,33 +514,18 @@ function testarPainel() {
     const admins = sheetToJson(SHEET_ADMINS);
     Logger.log("Admins cadastrados: " + admins.length);
 
-    const check1 = verificarAdmin_("diretoriaadmlotus@gmail.com");
-    Logger.log("Luciano autorizado? " + check1.autorizado);
+    const luciano = buscarAdminAtivo_("diretoriaadmlotus@gmail.com");
+    Logger.log("Luciano encontrado e ativo? " + !!luciano + " | tem hash/salt? " + !!(luciano && luciano.hash_senha && luciano.salt));
 
-    const check2 = verificarAdmin_("coelhodacio007@gmail.com");
-    Logger.log("Dácio autorizado? " + check2.autorizado);
+    const dacio = buscarAdminAtivo_("coelhodacio007@gmail.com");
+    Logger.log("Dácio encontrado e ativo? " + !!dacio + " | tem hash/salt? " + !!(dacio && dacio.hash_senha && dacio.salt));
 
-    const check3 = verificarAdmin_("alguem-de-fora@gmail.com");
-    Logger.log("Estranho autorizado? " + check3.autorizado + " (esperado: false)");
+    const estranho = buscarAdminAtivo_("alguem-de-fora@gmail.com");
+    Logger.log("Estranho encontrado? " + !!estranho + " (esperado: false)");
 
     const conteudos = sheetToJson(SHEET_CONTEUDOS);
     Logger.log("Conteúdos na planilha: " + conteudos.length);
-
-    const stats = obterEstatisticasSemLogin_();
-    Logger.log("Estatísticas: " + JSON.stringify(stats));
   } catch (e) {
     Logger.log("Erro: " + e.toString());
   }
-}
-
-/**
- * Versão de obterEstatisticas() sem a checagem de login, só para o teste
- * manual acima (testarPainel roda como o dono do script, sem passar pelo
- * fluxo de "usuário logado no navegador" — exigirAdmin_ ia sempre falhar).
- */
-function obterEstatisticasSemLogin_() {
-  const conteudos = sheetToJson(SHEET_CONTEUDOS).filter(function (item) {
-    return String(item.tipo_item) === "conteudo_informativo";
-  });
-  return { totalConteudos: conteudos.length, publicados: conteudos.filter(function (i) { return isAtivo(i.ativo); }).length };
 }

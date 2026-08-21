@@ -59,13 +59,18 @@ O painel é a forma fácil de publicar conteúdo novo e acompanhar números **se
 
 ### Como entrar
 
+O painel tem login próprio (e-mail e senha) — **não é mais preciso ter conta Google** para entrar (isso mudou porque o login com o Google não funcionou para um dos administradores).
+
 1. Abra o link acima
-2. O Google vai pedir para você fazer login com sua **conta Google** (a mesma que você usa no Gmail)
-3. Se o seu e-mail estiver na lista de administradores, o painel abre. Se não estiver, aparece uma tela educada avisando que o acesso não está liberado — nesse caso, fale com o Luciano para ser adicionado
+2. Digite seu e-mail e a senha
+3. **Na primeira vez**, você recebeu uma senha **provisória** (peça ao Luciano se não a tiver). Ao entrar com ela, o painel vai pedir para você **criar uma senha definitiva** (mínimo 8 caracteres) antes de liberar o resto — é só digitar a senha nova duas vezes e salvar
+4. Depois disso, use sempre a senha definitiva que você escolheu
 
-Hoje estão liberados: `diretoriaadmlotus@gmail.com` (Luciano) e `coelhodacio007@gmail.com` (Dácio).
+Se errar a senha, aparece um aviso educado ("E-mail ou senha incorretos"). Depois de **5 erros seguidos**, o sistema bloqueia novas tentativas por 15 minutos, como proteção — é só esperar e tentar de novo com calma.
 
-**Para liberar alguém novo:** abra a planilha (link abaixo), aba **Admins**, e adicione uma linha com o e-mail da pessoa, o nome dela, e a palavra `ativo` na coluna status. Não precisa mexer em código nenhum — é só digitar na planilha.
+Hoje estão liberados: `diretoriaadmlotus@gmail.com` (Luciano) e `coelhodacio007@gmail.com` (Dácio). O botão **"Sair"** no canto superior direito encerra a sessão com segurança.
+
+**Para liberar alguém novo:** é preciso mexer na planilha (aba **Admins**) para gerar o hash da senha — não é só digitar o e-mail como antes. Peça para quem administra o técnico do projeto (o agente/assistente que cuidou dessa parte) fazer essa inclusão, ou siga o mesmo processo descrito em `ESPECIFICACAO.md`.
 
 ### Aba "Conteúdos" do painel
 

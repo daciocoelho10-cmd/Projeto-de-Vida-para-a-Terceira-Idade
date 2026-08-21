@@ -74,6 +74,21 @@ const SCRIPT_URL = 'COLOQUE_A_URL_DO_SEU_WEBAPP_AQUI';
 
 **Como evitar problema no futuro:** se for criar uma terceira ferramenta que também mexe nessa planilha (por exemplo, um app para os voluntários responderem perguntas), o caminho é o mesmo: criar mais um projeto Apps Script avulso, sempre acessando a planilha por ID. Nunca é necessário (nem possível) ter dois projetos vinculados na mesma planilha.
 
+## 7. Login com conta Google não funcionou para o Dácio — trocado por login próprio
+
+**O que era:** a primeira versão do painel exigia login com conta Google (o Google pedia pra pessoa escolher a conta dela, como entrar no Gmail). Funcionou certinho para o Luciano, mas o Dácio recebeu um erro **404** no navegador dele ao tentar entrar. O servidor estava funcionando normalmente (confirmado testando sem estar logado, que mostrava a tela de login do Google certinha) — o problema era específico do navegador/conta dele, e não valia a pena investigar caso a caso.
+
+**Decisão:** trocar para um login **próprio do painel** — e-mail e senha, independente de conta Google. Isso significa que o Web App do painel virou público de novo (qualquer um pode abrir a página), mas agora **nada de dado real aparece sem digitar e-mail e senha corretos** — a proteção passou a ser inteiramente responsabilidade do código do painel, não mais do Google.
+
+**Cuidados tomados para isso ser seguro:**
+- Senha nunca é gravada em texto puro — só um "hash" (uma espécie de impressão digital irreversível da senha, calculada com `SHA-256` mais um código aleatório único por pessoa chamado "salt") fica guardado na planilha.
+- Depois de 5 senhas erradas seguidas para o mesmo e-mail, o sistema bloqueia novas tentativas por 15 minutos — mesmo que a próxima tentativa use a senha certa. Isso dificulta um ataque de "tentar todas as senhas possíveis".
+- Toda pessoa nova recebe uma senha **provisória** (gerada por fora, tipo `sol-flor-rio42`) e é **obrigada** a trocar por uma senha definitiva (mínimo 8 caracteres) no primeiro acesso — assim a senha temporária não fica valendo para sempre.
+
+**Como evitar no futuro:** se em outro projeto o login com conta Google apresentar erro estranho para uma pessoa específica (404, "app não encontrado" etc.), não vale a pena insistir tentando adivinhar a causa — geralmente é alguma configuração da conta Google dela (workspace corporativo, política de organização, navegador). Um login próprio (e-mail/senha) dá mais trabalho de implementar com segurança, mas funciona igual para todo mundo, independente da conta Google de cada um.
+
+**Detalhe técnico interessante (para quem for mexer no código depois):** o pedido original era manter a pessoa logada por até 12 horas. Só que o "CacheService" do Apps Script (o jeito mais simples de guardar a sessão) tem um limite **da própria plataforma do Google** de 6 horas — não é possível configurar mais que isso. A solução foi guardar a sessão em dois lugares: no CacheService (rápido) e também no "PropertiesService" (mais lento, mas sem limite de tempo), anotando a hora exata do login. Se o CacheService "esquecer" depois de 6h mas ainda não tiver passado das 12h desde o login, o sistema confere no PropertiesService e deixa a pessoa continuar logada. Isso é uma solução de contorno para uma limitação real da plataforma — não um erro.
+
 ---
 
 ## ✅ O que foi testado e confirmado
@@ -81,3 +96,4 @@ const SCRIPT_URL = 'COLOQUE_A_URL_DO_SEU_WEBAPP_AQUI';
 - **Leitura (GET):** a URL pública devolve `{"status":"success","data":[...]}` com os conteúdos publicados (15 no total: 1 de exemplo original + 14 novos, cobrindo as 7 categorias do site).
 - **Gravação (POST):** enviei um cadastro de teste marcado `TESTE-E2E-VIDA50`, confirmei que a linha apareceu na aba `Usuários` da planilha, e depois **removi essa linha de teste** — a planilha ficou como estava antes, só com o conteúdo novo de verdade.
 - **Painel Administrativo (adicionado depois):** allowlist de admins (Luciano e Dácio autorizados, e-mail estranho bloqueado), criação de conteúdo de teste marcado `TESTE-PAINEL-ADMIN-VIDA50`, edição do título, despublicação (`ativo = false`) e exclusão definitiva — todos os 10 testes automatizados passaram, e a planilha voltou exatamente ao número de linhas de antes. A API pública do site foi conferida de novo depois desses testes e continua devolvendo os 15 conteúdos certos, sem nenhum resquício do teste.
+- **Login próprio do painel (depois da troca de conta Google para e-mail/senha):** testado num navegador de verdade (Playwright), com duas contas de administrador **descartáveis** (nunca as contas reais do Luciano/Dácio) — senha errada → mensagem educada; senha provisória correta → tela de trocar senha obrigatória; senha nova (8+ caracteres) → libera o painel com os 15 conteúdos e as estatísticas reais; sair e entrar de novo com a senha definitiva → funciona direto, sem pedir troca de novo (prova que a senha nova foi salva); 5 senhas erradas seguidas → a 6ª tentativa é bloqueada mesmo com a senha certa. As duas contas de teste foram apagadas da aba `Admins` ao final; as contas reais do Luciano e do Dácio nunca foram tocadas durante esse teste.

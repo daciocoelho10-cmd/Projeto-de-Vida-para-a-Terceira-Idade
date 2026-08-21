@@ -46,6 +46,75 @@
       background: rgba(255,255,255,0.15);
       padding: 6px 14px;
       border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header .usuario button {
+      border: none;
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    header .usuario button:hover { background: rgba(255,255,255,0.4); }
+
+    /* Telas de login / trocar senha */
+    .tela-cheia {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--azul-claro);
+      padding: 20px;
+    }
+
+    .caixa-login {
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px 32px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+      border-top: 8px solid var(--verde);
+    }
+
+    .caixa-login h1 {
+      color: var(--azul);
+      font-size: 22px;
+      margin: 0 0 6px;
+      text-align: center;
+    }
+
+    .caixa-login p.subtitulo {
+      text-align: center;
+      color: #666;
+      margin: 0 0 20px;
+      font-size: 14px;
+    }
+
+    .mensagem-erro {
+      background: #FFEBEE;
+      color: #C62828;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .mensagem-erro.visivel { display: block; }
+
+    .aviso-provisoria {
+      background: var(--amarelo-claro);
+      color: var(--amarelo-escuro);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 16px;
     }
 
     nav.abas {
@@ -278,33 +347,83 @@
 </head>
 <body>
 
-  <header>
-    <h1>🌿 Painel Admin — Projeto de Vida 50+</h1>
-    <span class="usuario">👤 <?= nomeAdmin ?></span>
-  </header>
+  <!-- TELA: VERIFICANDO SESSÃO (evita piscar a tela de login à toa) -->
+  <div id="telaCarregandoSessao" class="tela-cheia">
+    <div class="carregando">Carregando painel...</div>
+  </div>
 
-  <nav class="abas">
-    <button id="abaBtnConteudos" class="ativa" onclick="mostrarAba('conteudos')">📚 Conteúdos</button>
-    <button id="abaBtnStats" onclick="mostrarAba('stats')">📊 Estatísticas</button>
-  </nav>
+  <!-- TELA: LOGIN -->
+  <div id="telaLogin" class="tela-cheia" style="display:none">
+    <div class="caixa-login">
+      <h1>🌿 Painel Admin</h1>
+      <p class="subtitulo">Projeto de Vida 50+</p>
+      <div id="loginErro" class="mensagem-erro"></div>
+      <form id="formLogin" onsubmit="fazerLogin(event)">
+        <label for="loginEmail">E-mail</label>
+        <input type="text" id="loginEmail" required placeholder="seu@email.com" autocomplete="username">
 
-  <main>
+        <label for="loginSenha">Senha</label>
+        <input type="password" id="loginSenha" required placeholder="Sua senha" autocomplete="current-password">
 
-    <!-- ABA CONTEÚDOS -->
-    <section id="painelConteudos" class="painel ativa">
-      <div class="barra-acoes">
-        <div></div>
-        <button class="btn btn-primario" onclick="abrirModalNovo()">➕ Novo Conteúdo</button>
-      </div>
-      <div id="listaConteudos"><div class="carregando">Carregando conteúdos...</div></div>
-    </section>
+        <div class="modal-acoes" style="justify-content:center; margin-top:22px;">
+          <button type="submit" class="btn btn-primario" id="btnLogin" style="width:100%; justify-content:center;">🔓 Entrar</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-    <!-- ABA ESTATÍSTICAS -->
-    <section id="painelStats" class="painel">
-      <div id="areaStats"><div class="carregando">Carregando estatísticas...</div></div>
-    </section>
+  <!-- TELA: TROCAR SENHA (obrigatória no primeiro acesso com senha provisória) -->
+  <div id="telaTrocarSenha" class="tela-cheia" style="display:none">
+    <div class="caixa-login">
+      <h1>🔑 Definir Nova Senha</h1>
+      <p class="subtitulo">Você entrou com uma senha provisória. Escolha uma senha definitiva (mínimo 8 caracteres) para continuar.</p>
+      <div id="trocaErro" class="mensagem-erro"></div>
+      <form id="formTrocarSenha" onsubmit="salvarNovaSenha(event)">
+        <label for="novaSenha1">Nova senha</label>
+        <input type="password" id="novaSenha1" required minlength="8" placeholder="Mínimo 8 caracteres" autocomplete="new-password">
 
-  </main>
+        <label for="novaSenha2">Confirme a nova senha</label>
+        <input type="password" id="novaSenha2" required minlength="8" placeholder="Digite de novo" autocomplete="new-password">
+
+        <div class="modal-acoes" style="justify-content:center; margin-top:22px;">
+          <button type="submit" class="btn btn-sucesso" id="btnTrocarSenha" style="width:100%; justify-content:center;">💾 Salvar Nova Senha</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TELA: PAINEL (só aparece depois de login válido e senha já definitiva) -->
+  <div id="telaPainel" style="display:none">
+
+    <header>
+      <h1>🌿 Painel Admin — Projeto de Vida 50+</h1>
+      <span class="usuario">👤 <span id="nomeUsuarioLogado"></span> <button onclick="fazerLogout()">Sair</button></span>
+    </header>
+
+    <nav class="abas">
+      <button id="abaBtnConteudos" class="ativa" onclick="mostrarAba('conteudos')">📚 Conteúdos</button>
+      <button id="abaBtnStats" onclick="mostrarAba('stats')">📊 Estatísticas</button>
+    </nav>
+
+    <main>
+
+      <!-- ABA CONTEÚDOS -->
+      <section id="painelConteudos" class="painel ativa">
+        <div class="barra-acoes">
+          <div></div>
+          <button class="btn btn-primario" onclick="abrirModalNovo()">➕ Novo Conteúdo</button>
+        </div>
+        <div id="listaConteudos"><div class="carregando">Carregando conteúdos...</div></div>
+      </section>
+
+      <!-- ABA ESTATÍSTICAS -->
+      <section id="painelStats" class="painel">
+        <div id="areaStats"><div class="carregando">Carregando estatísticas...</div></div>
+      </section>
+
+    </main>
+
+  </div>
 
   <!-- MODAL DE CONTEÚDO -->
   <div class="fundo-modal" id="fundoModal">
@@ -346,6 +465,8 @@
 
     let conteudosCache = [];
     let linhaEmEdicao = null; // null = criando novo
+    const CHAVE_TOKEN = 'vida50_painel_token';
+    let tokenAtual = null;
 
     document.addEventListener('DOMContentLoaded', function () {
       const sel = document.getElementById('campoCategoria');
@@ -355,8 +476,145 @@
         op.textContent = c;
         sel.appendChild(op);
       });
-      carregarConteudos();
+      iniciarSessao();
     });
+
+    // ---------- LOGIN / SESSÃO ----------
+
+    function mostrarTela(id) {
+      ['telaCarregandoSessao', 'telaLogin', 'telaTrocarSenha', 'telaPainel'].forEach(function (nome) {
+        document.getElementById(nome).style.display = (nome === id) ? '' : 'none';
+      });
+    }
+
+    function lerTokenSalvo() {
+      try { return window.localStorage.getItem(CHAVE_TOKEN) || ''; } catch (e) { return ''; }
+    }
+
+    function salvarToken(token) {
+      tokenAtual = token;
+      try { window.localStorage.setItem(CHAVE_TOKEN, token); } catch (e) { /* navegador pode bloquear — sessão só dura a aba atual */ }
+    }
+
+    function limparToken() {
+      tokenAtual = null;
+      try { window.localStorage.removeItem(CHAVE_TOKEN); } catch (e) { /* ignora */ }
+    }
+
+    function iniciarSessao() {
+      const salvo = lerTokenSalvo();
+      if (!salvo) { mostrarTela('telaLogin'); return; }
+
+      google.script.run
+        .withSuccessHandler(function (resultado) {
+          if (!resultado || !resultado.valido) {
+            limparToken();
+            mostrarTela('telaLogin');
+            return;
+          }
+          tokenAtual = salvo;
+          if (resultado.precisaTrocarSenha) {
+            mostrarTela('telaTrocarSenha');
+          } else {
+            document.getElementById('nomeUsuarioLogado').textContent = resultado.nome;
+            mostrarTela('telaPainel');
+            carregarConteudos();
+          }
+        })
+        .withFailureHandler(function () {
+          limparToken();
+          mostrarTela('telaLogin');
+        })
+        .validarToken(salvo);
+    }
+
+    function fazerLogin(ev) {
+      ev.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const senha = document.getElementById('loginSenha').value;
+      const btn = document.getElementById('btnLogin');
+      const caixaErro = document.getElementById('loginErro');
+      caixaErro.classList.remove('visivel');
+      btn.disabled = true;
+      btn.textContent = 'Entrando...';
+
+      google.script.run
+        .withSuccessHandler(function (resultado) {
+          btn.disabled = false;
+          btn.textContent = '🔓 Entrar';
+
+          if (!resultado || !resultado.sucesso) {
+            caixaErro.textContent = (resultado && resultado.mensagem) || 'Não foi possível entrar.';
+            caixaErro.classList.add('visivel');
+            return;
+          }
+
+          salvarToken(resultado.token);
+          document.getElementById('formLogin').reset();
+
+          if (resultado.precisaTrocarSenha) {
+            mostrarTela('telaTrocarSenha');
+          } else {
+            document.getElementById('nomeUsuarioLogado').textContent = resultado.nome;
+            mostrarTela('telaPainel');
+            carregarConteudos();
+          }
+        })
+        .withFailureHandler(function (erro) {
+          btn.disabled = false;
+          btn.textContent = '🔓 Entrar';
+          caixaErro.textContent = (erro && erro.message) || 'Erro ao tentar entrar.';
+          caixaErro.classList.add('visivel');
+        })
+        .login(email, senha);
+    }
+
+    function salvarNovaSenha(ev) {
+      ev.preventDefault();
+      const s1 = document.getElementById('novaSenha1').value;
+      const s2 = document.getElementById('novaSenha2').value;
+      const btn = document.getElementById('btnTrocarSenha');
+      const caixaErro = document.getElementById('trocaErro');
+      caixaErro.classList.remove('visivel');
+
+      if (s1 !== s2) {
+        caixaErro.textContent = 'As duas senhas digitadas são diferentes.';
+        caixaErro.classList.add('visivel');
+        return;
+      }
+      if (s1.length < 8) {
+        caixaErro.textContent = 'A nova senha precisa ter pelo menos 8 caracteres.';
+        caixaErro.classList.add('visivel');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Salvando...';
+
+      google.script.run
+        .withSuccessHandler(function () {
+          btn.disabled = false;
+          btn.textContent = '💾 Salvar Nova Senha';
+          document.getElementById('formTrocarSenha').reset();
+          mostrarToast('Senha definida com sucesso!', 'sucesso');
+          // Revalida a sessão pra pegar o nome e liberar o painel
+          iniciarSessao();
+        })
+        .withFailureHandler(function (erro) {
+          btn.disabled = false;
+          btn.textContent = '💾 Salvar Nova Senha';
+          caixaErro.textContent = (erro && erro.message) || 'Erro ao salvar a nova senha.';
+          caixaErro.classList.add('visivel');
+        })
+        .trocarSenha(tokenAtual, s1);
+    }
+
+    function fazerLogout() {
+      const token = tokenAtual;
+      limparToken();
+      mostrarTela('telaLogin');
+      if (token) google.script.run.logout(token);
+    }
 
     function mostrarAba(nome) {
       document.getElementById('painelConteudos').classList.toggle('ativa', nome === 'conteudos');
@@ -382,6 +640,22 @@
 
     // ---------- CONTEÚDOS ----------
 
+    /**
+     * Se o erro for de sessão (expirou ou foi encerrada em outra aba),
+     * manda a pessoa de volta pro login em vez de só mostrar um aviso.
+     * Retorna true se já tratou o erro.
+     */
+    function tratarErroSessao(erro) {
+      const msg = (erro && erro.message) || String(erro || '');
+      if (msg.indexOf('Sessão expirada') !== -1 || msg.indexOf('não autorizado') !== -1) {
+        limparToken();
+        mostrarTela('telaLogin');
+        mostrarToast('Sua sessão expirou. Faça login de novo.', 'erro');
+        return true;
+      }
+      return false;
+    }
+
     function carregarConteudos() {
       google.script.run
         .withSuccessHandler(function (dados) {
@@ -389,10 +663,11 @@
           renderizarConteudos(dados);
         })
         .withFailureHandler(function (erro) {
+          if (tratarErroSessao(erro)) return;
           document.getElementById('listaConteudos').innerHTML =
             '<div class="aviso">Erro ao carregar conteúdos: ' + escapeHTML(erro.message || erro) + '</div>';
         })
-        .listarConteudos();
+        .listarConteudos(tokenAtual);
     }
 
     function renderizarConteudos(lista) {
@@ -476,12 +751,12 @@
         google.script.run
           .withSuccessHandler(function () { aoTerminar(); fecharModal(); mostrarToast('Conteúdo atualizado!', 'sucesso'); carregarConteudos(); })
           .withFailureHandler(function (erro) { aoTerminar(); mostrarToast('Erro: ' + (erro.message || erro), 'erro'); })
-          .atualizarConteudo(dados);
+          .atualizarConteudo(tokenAtual, dados);
       } else {
         google.script.run
           .withSuccessHandler(function () { aoTerminar(); fecharModal(); mostrarToast('Conteúdo criado!', 'sucesso'); carregarConteudos(); })
           .withFailureHandler(function (erro) { aoTerminar(); mostrarToast('Erro: ' + (erro.message || erro), 'erro'); })
-          .adicionarConteudo(dados);
+          .adicionarConteudo(tokenAtual, dados);
       }
     }
 
@@ -492,7 +767,7 @@
           carregarConteudos();
         })
         .withFailureHandler(function (erro) { mostrarToast('Erro: ' + (erro.message || erro), 'erro'); })
-        .alternarPublicado(item.__linha, novoValor);
+        .alternarPublicado(tokenAtual, item.__linha, novoValor);
     }
 
     function confirmarExclusao(item) {
@@ -502,7 +777,7 @@
       google.script.run
         .withSuccessHandler(function () { mostrarToast('Conteúdo excluído.', 'sucesso'); carregarConteudos(); })
         .withFailureHandler(function (erro) { mostrarToast('Erro: ' + (erro.message || erro), 'erro'); })
-        .excluirConteudo(item.__linha);
+        .excluirConteudo(tokenAtual, item.__linha);
     }
 
     // ---------- ESTATÍSTICAS ----------
@@ -512,10 +787,11 @@
       google.script.run
         .withSuccessHandler(renderizarStats)
         .withFailureHandler(function (erro) {
+          if (tratarErroSessao(erro)) return;
           document.getElementById('areaStats').innerHTML =
             '<div class="aviso">Erro ao carregar estatísticas: ' + escapeHTML(erro.message || erro) + '</div>';
         })
-        .obterEstatisticas();
+        .obterEstatisticas(tokenAtual);
     }
 
     function renderizarStats(stats) {
